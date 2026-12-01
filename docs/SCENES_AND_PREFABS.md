@@ -12,6 +12,10 @@ Questa documentazione deriva dall'archivio privato `Quello-richiesto.zip`, che c
 
 Il pacchetto è stato incrociato con i 36 script C# di `Scripts.zip`. Non contiene l'intera cartella `Assets`: materiali, texture, audio e alcune altre dipendenze possono essere assenti. I numeri e i valori riportati sotto descrivono la configurazione serializzata nei file forniti.
 
+## Riferimento ai flussi di gioco
+
+Per i diagrammi che illustrano la sequenza di attivazione, completamento delle ondate, de-allocazione delle piattaforme e finale, consulta [Flussi di gameplay](GAMEPLAY_FLOWS.md).
+
 ## 1. Scene e progressione
 
 Le tre scene di livello e l'arena finale contengono il prefab di Aster. Il passaggio tra le aree è configurato nel componente `GestoreArenaOndate`:
