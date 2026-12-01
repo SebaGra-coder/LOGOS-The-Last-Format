@@ -127,6 +127,7 @@ Il sistema completo di progressione e potenziamento previsto dal Game Design Doc
 - [Panoramica tecnica](docs/TECHNICAL_OVERVIEW.md)
 - [Architettura dei sistemi di gioco](docs/SYSTEM_ARCHITECTURE.md)
 - [Mappa del codice C#](docs/CODEBASE_MAP.md)
+- [Scene, prefab e configurazioni Unity](docs/SCENES_AND_PREFABS.md)
 - [Processo di sviluppo](docs/DEVELOPMENT.md)
 - [Crediti e risorse](docs/CREDITS.md)
 - [Ambito della repository](docs/REPOSITORY_SCOPE.md)
