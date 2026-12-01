@@ -37,7 +37,7 @@ L'analisi è stata integrata con le conferme dell'autore sui collegamenti di sce
 - `NemicoBase` centralizza danno, integrità, feedback visivo, attivazione a distanza e morte.
 - `LogicErrorAI`, `MemoryLeakAI`, `RuntimeAI` e `CriticalAI` implementano comportamenti distinti.
 - `BugSpawner` e `GestoreArenaOndate` creano i nemici con `Instantiate`.
-- Alla morte viene eseguito l'effetto di de-allocazione visiva. La configurazione del `UnityEvent` di morte richiede una precisazione: i prefab contenuti nell'archivio Unity allegato serializzano `SetActive(false)` per i quattro nemici, mentre l'autore ricorda `Destroy(gameObject)`. Il codice C# invoca un `UnityEvent` configurabile e non determina da solo quale callback venga eseguita. La differenza è documentata come discrepanza da verificare sulla build finale.
+- Alla morte viene eseguito l'effetto di de-allocazione visiva e, nella build finale confermata dall'autore, il relativo `UnityEvent` richiama `Destroy(gameObject)`, eliminando definitivamente il nemico. I prefab dell'archivio Unity allegato serializzano invece `SetActive(false)`: la configurazione archiviata differisce da quella della build finale.
 
 ### Pooling e ambiente
 
