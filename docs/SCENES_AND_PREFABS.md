@@ -236,7 +236,7 @@ Lo script `Deallocazione.cs` invoca l'evento `eventoFineMorte` dopo la sequenza 
 | Runtime Exception | `GameObject.SetActive(false)` sul GameObject Runtime |
 | Critical Failure | `GameObject.SetActive(false)` sul GameObject CriticalFailure |
 
-**Discrepanza da confermare:** l'autore ha descritto la morte dei nemici come animazione seguita da `Destroy(gameObject)`. Nei prefab contenuti in questo archivio, invece, il callback serializzato è `SetActive(false)`. Il codice C# non impone `Destroy`: esegue il `UnityEvent` configurato nell'Inspector. È quindi necessario verificare se i prefab archiviati differiscono dalla configurazione usata nella build finale.
+**Differenza tra archivio e build finale:** nei prefab contenuti in questo archivio, il callback serializzato è `SetActive(false)`. L'autore ha confermato che nella build finale, invece, dopo l'animazione il nemico viene eliminato definitivamente tramite `Destroy(gameObject)`. Il codice C# non impone una delle due soluzioni: esegue il `UnityEvent` configurato nell'Inspector. La configurazione serializzata nello ZIP non coincide quindi con quella effettivamente utilizzata nella build finale. Per la descrizione del gameplay, il comportamento effettivo è la distruzione definitiva.
 
 In ogni caso, i metodi di spawn di `BugSpawner` e `GestoreArenaOndate` creano i nemici con `Instantiate`; nei file analizzati non è visibile un pool di nemici che riattivi gli oggetti disabilitati.
 
