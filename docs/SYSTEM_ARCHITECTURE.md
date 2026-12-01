@@ -262,9 +262,11 @@ Il comportamento è quindi una de-allocazione e riallocazione di singole piattaf
 
 ## 11. Pooling: cosa è verificato e cosa no
 
-Nel codice analizzato sono verificati due pool espliciti:
-- pool di piastrelle gestito da `GeneratorePavimento`;
-- pool di AudioSource 3D gestito da `AudioManagerGlobale`.
+Nel codice analizzato sono verificati due meccanismi espliciti basati su pool:
+- stack pre-istanziato di piastrelle gestito da `GeneratorePavimento`, con metodi per prelevare e restituire gli oggetti;
+- pool fisso di `AudioSource` 3D gestito da `AudioManagerGlobale`.
+
+Per le piastrelle, il codice analizzato non mostra un collegamento tra il completamento del ciclo `FloorDeallocation` e il metodo `RitornaPiastrella`: il riutilizzo delle piastrelle de-allocate non è quindi dimostrato dal solo pacchetto.
 
 Non è invece visibile un pool di nemici nei metodi di spawn inclusi: `BugSpawner` e `GestoreArenaOndate` utilizzano `Instantiate`. Poiché la morte passa attraverso un `UnityEvent` configurabile nel prefab, è possibile che il ritorno al pool o la distruzione siano configurati esternamente. Per stabilirlo servono i prefab o la configurazione dell'Inspector.
 
