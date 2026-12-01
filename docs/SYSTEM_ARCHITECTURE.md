@@ -41,11 +41,14 @@ flowchart TD
     Input --> Movement
     Movement --> Stylus
     Movement --> Dash
-    State <--> Chromatic
+    State --> Movement
+    State --> Chromatic
+    Stylus --> Chromatic
+    Dash --> Chromatic
     Stylus --> Damage
+    EnemyBase -. implements .-> Damage
     Dash --> DashHit
     DashHit --> EnemyBase
-    Damage --> EnemyBase
     EnemyBase --> DeathFx
     EnemyAI --> EnemyBase
     EnemyAI --> Projectile
@@ -54,12 +57,15 @@ flowchart TD
 
     FloorGen --> TilePool
     TilePool --> TileLife
-    Movement --> State
     State --> TileLife
-    DeathFx --> AudioPool
-    TileLife --> AudioPool
-    LocalAudio --> AudioPool
+    State --> Transition[TransizioneGlitchAster]
+    Transition --> Movement
+    FloorTile[FloorDeallocation] --> AudioPool
     EnemyBase --> AudioPool
+    AudioPool --> AudioSources[Pool AudioSource 3D]
+    Stylus --> PlayerAudio[PlayerAudioManager]
+    Dash --> PlayerAudio
+    CriticalAI[CriticalAI] --> BossAudio[BossAudioManager]
 ```
 
 ## 2. Organizzazione del codice
@@ -215,7 +221,7 @@ Anche questo gestore crea i nemici tramite `Instantiate`.
 
 `GeneratorePavimento` è un singleton che genera una griglia e riutilizza le piastrelle tramite uno `Stack<GameObject>`. Il pool viene inizializzato con **300** prefab di piastrella (valore predefinito dell'Inspector). La griglia runtime usa `initFloorSize = 30`, da cui derivano **15 × 15** posizioni potenziali. Il sistema evita di generare una piastrella se rileva già un collider sul layer `Piastrella`.
 
-Il generatore si iscrive a `SceneManager.sceneLoaded` e rigenera il pavimento al caricamento delle scene. Quando una piastrella viene restituita, viene spostata a Y = **60**, disattivata e reinserita nello stack.
+Il generatore si iscrive a `SceneManager.sceneLoaded` e rigenera il pavimento al caricamento delle scene. Quando una piastrella viene restituita tramite `RitornaPiastrella`, viene spostata a Y = **60**, disattivata e reinserita nello stack. Nel pacchetto non compare un richiamo a questo metodo da `FloorDeallocation`: non è quindi verificabile che le piastrelle che completano il ciclo di de-allocazione vengano rimesse nel pool.
 
 Nel codice è presente anche `TestGeneratorePavimento`, una variante di test con generazione Editor e configurazione bordi/centro; non è possibile stabilire dal solo pacchetto se sia attiva nelle scene della demo.
 
