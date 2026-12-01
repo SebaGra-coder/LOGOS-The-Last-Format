@@ -20,6 +20,7 @@ L'analisi è stata integrata con le conferme dell'autore sui collegamenti di sce
 
 - [Architettura dei sistemi di gioco](SYSTEM_ARCHITECTURE.md): flussi e dettagli tecnici dei sistemi principali.
 - [Mappa del codice C#](CODEBASE_MAP.md): inventario dei 36 file analizzati e delle relazioni principali.
+- [Flussi di gameplay](GAMEPLAY_FLOWS.md): sequenze operative di combattimento, dash, morte, piattaforme, arene e finale.
 - [Scene, prefab e configurazioni Unity](SCENES_AND_PREFABS.md): collegamenti serializzati, valori effettivi, ondate e Animation Controller.
 
 ## Sistemi verificati
