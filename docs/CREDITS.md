@@ -16,9 +16,9 @@ Responsabilità individuali: game design, programmazione, modellazione e adattam
 ## Animazioni
 
 - **Mixamo:** animazioni di camminata e idle per Aster, Critical Failure e Logic Error.
-- **Blender:** animazioni di attacco realizzate manualmente per i personaggi diversi da Aster; camminata e attacco di Memory Leak realizzati manualmente.
-- **Aster:** l'animazione di attacco non rientra tra quelle realizzate manualmente.
-- Per le animazioni non specificate in questa sintesi non viene attribuita una provenienza.
+- **Animazioni di attacco:** realizzate manualmente per i personaggi diversi da Aster.
+- **Memory Leak:** camminata e attacco realizzati manualmente in Blender.
+- La provenienza dell'animazione di attacco di Aster e delle animazioni di movimento/idle di Runtime Exception non viene specificata in questa documentazione.
 
 Per maggiori dettagli, consulta [Pipeline di modellazione, rigging e animazione 3D](ART_PIPELINE.md).
 
