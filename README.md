@@ -109,7 +109,7 @@ Il gioco adotta uno stile low-poly / poly-art, con architetture geometriche, pia
 
 I materiali sono stati creati manualmente e non sono state utilizzate texture per i modelli descritti. Il rigging è stato realizzato tramite **Mixamo**, tranne quello di Memory Leak, eseguito manualmente. Per le animazioni, camminata e idle di Aster, Critical Failure e Logic Error provengono da Mixamo; gli attacchi, tranne quello di Aster, sono stati realizzati manualmente. Camminata e attacco di Memory Leak sono stati animati manualmente in Blender. Per i dettagli consulta la [pipeline di modellazione, rigging e animazione 3D](docs/ART_PIPELINE.md).
 
-I livelli sono stati costruiti manualmente combinando asset 3D, prefab e strumenti Tilemap.
+I livelli sono stati costruiti manualmente combinando asset 3D, prefab e strumenti Tilemap. Le concept art e le palette cromatiche sono state pianificate con il supporto di Gemini; distribuzione delle piattaforme, percorsi, ostacoli, posizionamento dei nemici e asset di costruzione sono stati realizzati manualmente. Approfondisci il [processo di level design](docs/LEVEL_DESIGN.md).
 
 ## Audio
 
@@ -133,6 +133,7 @@ Il sistema completo di progressione e potenziamento previsto dal Game Design Doc
 - [Scene, prefab e configurazioni Unity](docs/SCENES_AND_PREFABS.md)
 - [Processo di sviluppo](docs/DEVELOPMENT.md)
 - [Pipeline di modellazione e asset 3D](docs/ART_PIPELINE.md)
+- [Level design e costruzione degli ambienti](docs/LEVEL_DESIGN.md)
 - [Stato del progetto](docs/PROJECT_STATUS.md)
 - [Crediti e risorse](docs/CREDITS.md)
 - [Ambito della repository](docs/REPOSITORY_SCOPE.md)
