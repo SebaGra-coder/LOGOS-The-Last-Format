@@ -113,11 +113,11 @@ I livelli sono stati costruiti manualmente combinando asset 3D, prefab e strumen
 
 ## Audio
 
-Il sound design è stato curato individualmente, combinando risorse audio esterne con suoni creati, modificati e mixati appositamente. Un sistema contestuale regola il volume dei nemici in base alla distanza dal giocatore; il comparto è gestito anche tramite un mixer principale.
+Il sound design combina registrazioni realizzate direttamente dall'autore e risorse audio scaricate da una piattaforma di librerie audio utilizzabili liberamente. I suoni sono stati assemblati e montati con **Adobe Audition** e successivamente integrati nei sistemi audio di Unity. Per i dettagli consulta la [pipeline audio e sound design](docs/AUDIO_PIPELINE.md). Un sistema contestuale regola il volume dei nemici in base alla distanza dal giocatore; il comparto è gestito anche tramite un mixer principale.
 
 ## Tecnologie
 
-Unity 6 · C# · Blender · Mixamo · Unity Input System · AI Navigation / NavMesh · Coroutine · Object Pooling · Prefab · Tilemap · Shader · Particle System · Inno Setup.
+Unity 6 · C# · Blender · Mixamo · Adobe Audition · Unity Input System · AI Navigation / NavMesh · Coroutine · Object Pooling · Prefab · Tilemap · Shader · Particle System · Inno Setup.
 
 ## Stato e limitazioni
 
@@ -133,6 +133,7 @@ Il sistema completo di progressione e potenziamento previsto dal Game Design Doc
 - [Scene, prefab e configurazioni Unity](docs/SCENES_AND_PREFABS.md)
 - [Processo di sviluppo](docs/DEVELOPMENT.md)
 - [Pipeline di modellazione e asset 3D](docs/ART_PIPELINE.md)
+- [Pipeline audio e sound design](docs/AUDIO_PIPELINE.md)
 - [Level design e costruzione degli ambienti](docs/LEVEL_DESIGN.md)
 - [Stato del progetto](docs/PROJECT_STATUS.md)
 - [Crediti e risorse](docs/CREDITS.md)
