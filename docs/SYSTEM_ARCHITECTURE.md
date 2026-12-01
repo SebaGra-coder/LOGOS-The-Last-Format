@@ -278,7 +278,7 @@ Nel codice analizzato sono verificati due meccanismi espliciti basati su pool:
 
 Per le piastrelle, il codice analizzato non mostra un collegamento tra il completamento del ciclo `FloorDeallocation` e il metodo `RitornaPiastrella`: il riutilizzo delle piastrelle de-allocate non è quindi dimostrato dal solo pacchetto.
 
-Non è presente un pool di nemici nei metodi di spawn inclusi: `BugSpawner` e `GestoreArenaOndate` utilizzano `Instantiate`. L'autore conferma che, al termine dell'animazione di de-allocazione, il `UnityEvent` richiama `Destroy(gameObject)`. I nemici vengono quindi distrutti dopo l'effetto di morte e non riutilizzati tramite pooling.
+Non è presente un pool di nemici nei metodi di spawn inclusi: `BugSpawner` e `GestoreArenaOndate` utilizzano `Instantiate`. Il comportamento al termine dell'effetto di morte dipende dal `UnityEvent` `eventoFineMorte` configurato nel prefab. Nei prefab dell'archivio Unity allegato il callback serializzato è `SetActive(false)`; l'autore ricorda invece una configurazione con `Destroy(gameObject)`. La discrepanza resta da verificare sulla build finale e non deve essere confusa con un sistema di Object Pooling: nei metodi di spawn e nei prefab analizzati non è visibile un pool di nemici che riattivi gli oggetti disabilitati.
 
 ## Incongruenza nota nelle schede dei nemici
 
