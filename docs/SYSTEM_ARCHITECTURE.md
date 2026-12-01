@@ -82,7 +82,7 @@ La maggior parte dei sistemi è implementata come componenti `MonoBehaviour` app
 
 Nel pacchetto analizzato non risultano classi `ScriptableObject` dedicate ai dati di gameplay.
 
-Per l'inventario dei file e le responsabilità individuate, consulta [Mappa del codice](CODEBASE_MAP.md).
+Per l'inventario dei file e le responsabilità individuate, consulta [Mappa del codice](CODEBASE_MAP.md). Per le sequenze operative dei sistemi, consulta [Flussi di gameplay](GAMEPLAY_FLOWS.md).
 
 ## 3. Player: input, movimento e stati
 
