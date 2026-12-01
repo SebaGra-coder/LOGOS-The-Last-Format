@@ -12,37 +12,45 @@ I file di configurazione presenti nella repository indicano:
 
 La configurazione dei pacchetti è consultabile in [Packages/manifest.json](../Packages/manifest.json), mentre la versione esatta dell'editor è riportata in [ProjectSettings/ProjectVersion.txt](../ProjectSettings/ProjectVersion.txt).
 
-## Sistemi di gioco descritti dall'autore
+## Sorgente analizzato
 
-Le meccaniche della demo sono suddivise in script distinti, con responsabilità separate per i singoli sistemi. Questa documentazione descrive il comportamento funzionale dichiarato; la repository pubblica non contiene il codice gameplay completo e quindi non viene proposta una mappa di classi o API non verificata.
+Per approfondire la documentazione è stato analizzato il pacchetto privato `Scripts.zip`, che contiene 36 file C# della cartella `Assets/Scripts`. Il pacchetto non viene distribuito nella repository pubblica.
 
-### Movimento e input
+L'analisi ha permesso di documentare classi, responsabilità e flussi tra sistemi. Le configurazioni dei prefab, delle scene, degli Animator Controller e degli Inspector non erano incluse: i comportamenti che dipendono da esse sono indicati come da verificare.
 
-Il controllo del protagonista utilizza il nuovo Unity Input System. Il movimento è separato dai sistemi di combattimento e gestione degli stati.
+- [Architettura dei sistemi di gioco](SYSTEM_ARCHITECTURE.md): flussi e dettagli tecnici dei sistemi principali.
+- [Mappa del codice C#](CODEBASE_MAP.md): inventario dei 36 file analizzati e delle relazioni principali.
 
-### Combattimento
+## Sistemi verificati nel codice
 
-Il combattimento ravvicinato utilizza lo Stylus e un sistema di combo. Il Vettore di Collisione è un dash offensivo che attraversa e danneggia i nemici.
+### Player e combattimento
 
-### AI e spawn
+- `PlayerMovement` usa il nuovo Unity Input System e un `Rigidbody` per il movimento relativo alla telecamera.
+- `PlayerStateManager` gestisce energia, stato glitch, cadute e Game Over; nel pacchetto analizzato non è presente un sistema generico di HP del giocatore.
+- `Stylus` implementa una combo a tre attacchi, input buffer e hitbox che applica danno attraverso `IDamageable`.
+- `Vettore` realizza il dash offensivo e consuma energia; `HitBoxVettore` evita di colpire più volte lo stesso nemico nello stesso dash.
 
-La navigazione dei nemici utilizza NavMesh. Lo spawn nel mondo è randomizzato entro parametri definiti: punti di spawn, quantità e raggio. Le arene sono predisposte e gestiscono le proprie ondate.
+### Nemici e arene
 
-### Object Pooling
+- `NemicoBase` centralizza danno, integrità, feedback visivo, attivazione a distanza e morte.
+- `LogicErrorAI`, `MemoryLeakAI`, `RuntimeAI` e `CriticalAI` implementano comportamenti distinti.
+- `BugSpawner` e `GestoreArenaOndate` creano i nemici con `Instantiate`.
+- Il comportamento finale alla morte viene delegato a un `UnityEvent` configurato sul componente `Deallocazione`; senza i prefab non è possibile stabilire se l'evento distrugga, disattivi o restituisca l'oggetto a un eventuale pool.
 
-È implementato un sistema di Object Pooling per il riutilizzo degli oggetti, incluso il ciclo di gestione dei nemici.
+### Pooling e ambiente
 
-### De-allocazione ambientale
+Nel pacchetto sono verificati due pool espliciti:
+- pool di piastrelle tramite `Stack<GameObject>` in `GeneratorePavimento`;
+- pool di `AudioSource` 3D in `AudioManagerGlobale`.
 
-La de-allocazione agisce sulle singole piattaforme: queste si disattivano/scompaiono e successivamente ricompaiono e risalgono. Non si tratta di generazione procedurale dell'intero livello.
+Non è stato individuato un pool di nemici nei metodi di spawn inclusi. La de-allocazione del pavimento opera sulle singole piastrelle, che attraversano gli stati `Stabile`, `Instabile` e `Deallocato`, per poi ricomparire e risalire.
 
-### Rendering e VFX
+### Audio e servizi
 
-Sono presenti shader utilizzate per gestire la resa cromatica di elementi dell'altare e delle colonne nell'arena finale. Sono inoltre presenti effetti particellari associati al dash del giocatore. Il comparto shader/VFX nel suo complesso è parziale.
-
-### Audio
-
-Il progetto include un Audio Manager e un mixer principale. Il volume dei nemici viene regolato in funzione della distanza dal giocatore. Il sound design combina risorse esterne con suoni creati, modificati e mixati dall'autore.
+- `AudioManagerGlobale` crea un pool di sorgenti audio spaziali e gestisce routing e pitch.
+- `PlayerAudioManager` e `BossAudioManager` controllano sorgenti locali e sequenze con fade.
+- `SistemaManager` e `SessionDataManager` sono singleton persistenti.
+- Il sistema di transizione CRT gestisce boot, respawn e uscita dalla scena.
 
 ## Limiti tecnici noti
 
@@ -50,8 +58,6 @@ Il progetto include un Audio Manager e un mixer principale. Il volume dei nemici
 - UI/HUD e menu sono parziali.
 - Sono presenti bug non bloccanti.
 - Non sono state effettuate ottimizzazioni specifiche delle prestazioni.
-- Il codice sorgente gameplay non è distribuito in questa repository.
+- Il codice gameplay non è distribuito nella repository pubblica.
+- I collegamenti dei `UnityEvent`, gli Animation Event e i valori effettivi nei prefab/Inspector non sono verificabili dal solo pacchetto Scripts.
 
-## Approfondimento
-
-Per una vista funzionale d'insieme dei sistemi di gioco e delle relazioni tra di essi, consulta [Architettura dei sistemi di gioco](SYSTEM_ARCHITECTURE.md). Il diagramma è concettuale e non rappresenta una mappa verificata delle classi o delle chiamate tra script.
