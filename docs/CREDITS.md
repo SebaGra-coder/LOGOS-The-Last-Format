@@ -22,9 +22,13 @@ Responsabilità individuali: game design, programmazione, modellazione e adattam
 
 Per maggiori dettagli, consulta [Pipeline di modellazione, rigging e animazione 3D](ART_PIPELINE.md).
 
-## Audio
+## Audio e sound design
 
-Il sound design combina risorse audio reperite online con suoni creati, modificati e mixati dall'autore.
+- **Registrazioni originali:** alcuni effetti sono stati ottenuti registrando direttamente oggetti o situazioni reali con un registratore.
+- **Librerie esterne:** altri suoni sono stati scaricati da una piattaforma che offre raccolte audio presentate come liberamente utilizzabili. La piattaforma e le licenze specifiche non sono ancora identificate in questa documentazione.
+- **Adobe Audition:** utilizzato per assemblare, montare e combinare le registrazioni originali con i suoni scaricati.
+
+Per maggiori dettagli, consulta [Pipeline audio e sound design](AUDIO_PIPELINE.md).
 
 ## Supporto allo sviluppo
 
