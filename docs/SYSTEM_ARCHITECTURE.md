@@ -107,7 +107,7 @@ Il movimento viene sospeso durante il consolidamento dello Stylus, il dash, il k
 - ricarica per ogni bersaglio colpito con lo Stylus: **20** unità;
 - limite massimo pari a `energiaMassima`.
 
-Nel pacchetto non è presente un campo HP del giocatore né una sottrazione di punti vita generica. La gestione del fallimento documentata dal codice riguarda soprattutto il glitch e le cadute:
+Nel pacchetto non è presente un campo HP del giocatore né una sottrazione di punti vita generica. L'autore conferma che questa è la gestione effettiva della sopravvivenza di Aster: non esiste un sistema tradizionale di HP. Il fallimento è governato soprattutto dal glitch e dalle cadute:
 - una caduta sotto la quota Y = **-10** avvia la procedura di respawn;
 - il contatore consente due cadute recuperabili; al raggiungimento della terza viene avviato il Game Over;
 - cadere mentre lo stato glitch è attivo provoca direttamente il Game Over;
@@ -150,6 +150,15 @@ Il terzo colpo avvia il consolidamento: Aster entra nello stato cromatico `Sovra
 7. ripristina modello e collider al termine.
 
 Il danno del dash è configurato a **2**. `HitBoxVettore` rileva i nemici tramite trigger e mantiene una lista dei `NemicoBase` già colpiti, svuotata quando la hitbox viene riattivata: lo stesso nemico non riceve più colpi durante il medesimo dash.
+
+### Sincronizzazione tramite Animation Events
+
+L'autore conferma che i seguenti metodi sono richiamati tramite Animation Events, per allineare la logica di gioco ai frame delle animazioni:
+
+- `LogicErrorAI.Scansion()`: attiva la scansione durante l'animazione di attacco di Logic Error;
+- i metodi di attivazione e disattivazione del collider di Memory Leak: delimitano la finestra attiva del morso;
+- `RuntimeAI.SparaDallaMano()`: genera il proiettile nel momento previsto dall'animazione di attacco;
+- `PlayerMovement.AttivaCollider()` e `PlayerMovement.DisattivaCollider()`: attivano e disattivano la hitbox dello Stylus durante l'attacco di Aster.
 
 ## 5. Nemici e combattimento avversario
 
@@ -223,7 +232,7 @@ Anche questo gestore crea i nemici tramite `Instantiate`.
 
 Il generatore si iscrive a `SceneManager.sceneLoaded` e rigenera il pavimento al caricamento delle scene. Quando una piastrella viene restituita tramite `RitornaPiastrella`, viene spostata a Y = **60**, disattivata e reinserita nello stack. Nel pacchetto non compare un richiamo a questo metodo da `FloorDeallocation`: non è quindi verificabile che le piastrelle che completano il ciclo di de-allocazione vengano rimesse nel pool.
 
-Nel codice è presente anche `TestGeneratorePavimento`, una variante di test con generazione Editor e configurazione bordi/centro; non è possibile stabilire dal solo pacchetto se sia attiva nelle scene della demo.
+`TestGeneratorePavimento` è una variante di test del generatore. `GeneratorePavimento` viene inoltre utilizzato in una scena di test dedicata alla disposizione delle piastrelle: zona centrale senza de-allocazione e zona esterna con de-allocazione. Questa configurazione serve a verificare il comportamento del pavimento e non descrive la generazione dei livelli della demo.
 
 ### De-allocazione di una piastrella
 
@@ -241,7 +250,7 @@ Il comportamento è quindi una de-allocazione e riallocazione di singole piattaf
 
 `Deallocazione` è distinta da `FloorDeallocation`: la prima gestisce la scomparsa visiva di un personaggio/entità. Congela l'Animator, alterna i renderer e applica un tremolio locale per la durata configurata (default **1,2 s**), poi invoca un `UnityEvent` chiamato `eventoFineMorte`.
 
-`NemicoBase.Morte()` avvia questo effetto. La destinazione dell'evento finale (per esempio distruzione, disattivazione o restituzione a un pool) è assegnata nell'Inspector e non è ricavabile dal solo file C#.
+`NemicoBase.Morte()` avvia questo effetto. L'autore conferma che, terminata l'animazione di de-allocazione, il `UnityEvent` `eventoFineMorte` richiama `Destroy(gameObject)`: il GameObject del nemico viene quindi distrutto e non restituito a un pool.
 
 `TransizioneGlitchAster` gestisce boot, respawn e uscita dal livello con una schermata CRT creata dinamicamente. Per il respawn blocca i comandi, rende invisibile Aster, imposta il Rigidbody in modalità kinematic, teletrasporta il Player sulla posizione sicura, esegue lo sfarfallio e ripristina la fisica.
 
@@ -258,7 +267,7 @@ Il comportamento è quindi una de-allocazione e riallocazione di singole piattaf
 - `TutorialTrigger` e `TutorialWindowManager`: trigger con ID univoco, finestra testuale, effetto typewriter e pausa del tempo; Enter o Space chiudono la finestra.
 - `EnemyCardManager`: pannello UI che presenta nome e descrizione di un nemico, con animazione di entrata/uscita.
 - `OstacoliTrasparenti` (file `ObstacleCamera.cs`): usa BoxCast e SphereCast dalla telecamera verso Aster per trasformare in `ShadowsOnly` i MeshRenderer degli ostacoli che nascondono il personaggio.
-- `TabulaRasaManager`: script presente nel pacchetto per una sequenza finale con input tenuto premuto, white-out e testo terminale. La sua effettiva integrazione nella demo non è verificabile senza la scena e i riferimenti Inspector.
+- `TabulaRasaManager`: gestisce la sequenza conclusiva della demo, con input mantenuto, white-out e comparsa di un terminale testuale. L'autore conferma che la sequenza viene effettivamente eseguita alla fine del gioco.
 
 ## 11. Pooling: cosa è verificato e cosa no
 
@@ -268,16 +277,17 @@ Nel codice analizzato sono verificati due meccanismi espliciti basati su pool:
 
 Per le piastrelle, il codice analizzato non mostra un collegamento tra il completamento del ciclo `FloorDeallocation` e il metodo `RitornaPiastrella`: il riutilizzo delle piastrelle de-allocate non è quindi dimostrato dal solo pacchetto.
 
-Non è invece visibile un pool di nemici nei metodi di spawn inclusi: `BugSpawner` e `GestoreArenaOndate` utilizzano `Instantiate`. Poiché la morte passa attraverso un `UnityEvent` configurabile nel prefab, è possibile che il ritorno al pool o la distruzione siano configurati esternamente. Per stabilirlo servono i prefab o la configurazione dell'Inspector.
+Non è presente un pool di nemici nei metodi di spawn inclusi: `BugSpawner` e `GestoreArenaOndate` utilizzano `Instantiate`. L'autore conferma che, al termine dell'animazione di de-allocazione, il `UnityEvent` richiama `Destroy(gameObject)`. I nemici vengono quindi distrutti dopo l'effetto di morte e non riutilizzati tramite pooling.
+
+## Incongruenza nota nelle schede dei nemici
+
+L'autore conferma che, nella programmazione originale, le etichette e le descrizioni delle schede informative di `LogicErrorAI` e `RuntimeAI` sono state associate in modo incrociato: Logic Error e Runtime Exception risultano scambiati nella presentazione delle rispettive schede. Si tratta di un errore effettivamente presente nella demo, non di una scelta intenzionale di design. Le classi e i comportamenti descritti in questa pagina mantengono invece la corrispondenza ricavata dal codice.
 
 ## 12. Aspetti da verificare con scene e prefab
 
 Il pacchetto contiene script e file `.meta`, ma non le scene, i prefab o gli Animator Controller. Restano quindi da verificare:
-- collegamenti effettivi dell'`eventoFineMorte` nei prefab di Aster e dei nemici;
-- metodi collegati come Animation Event (per esempio attivazione/disattivazione collider, scansione, sparo);
-- quale generatore del pavimento è effettivamente assegnato nelle scene: `GeneratorePavimento` o `TestGeneratorePavimento`;
+- configurazione dettagliata della scena di test del pavimento e valori assegnati ai singoli gruppi di piastrelle;
 - valori realmente assegnati nell'Inspector, che possono differire dai default nello script;
-- eventuali componenti esterni al pacchetto che gestiscano ulteriori punti vita o pooling dei nemici.
 
 ---
 
