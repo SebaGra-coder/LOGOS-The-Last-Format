@@ -123,6 +123,7 @@ Il sistema completo di progressione e potenziamento previsto dal Game Design Doc
 
 - [Gameplay e sistemi](docs/GAMEPLAY.md)
 - [Panoramica tecnica](docs/TECHNICAL_OVERVIEW.md)
+- [Architettura dei sistemi di gioco](docs/SYSTEM_ARCHITECTURE.md)
 - [Processo di sviluppo](docs/DEVELOPMENT.md)
 - [Crediti e risorse](docs/CREDITS.md)
 - [Ambito della repository](docs/REPOSITORY_SCOPE.md)
