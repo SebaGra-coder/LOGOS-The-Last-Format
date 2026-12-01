@@ -130,6 +130,7 @@ Il sistema completo di progressione e potenziamento previsto dal Game Design Doc
 - [Mappa del codice C#](docs/CODEBASE_MAP.md)
 - [Scene, prefab e configurazioni Unity](docs/SCENES_AND_PREFABS.md)
 - [Processo di sviluppo](docs/DEVELOPMENT.md)
+- [Stato del progetto](docs/PROJECT_STATUS.md)
 - [Crediti e risorse](docs/CREDITS.md)
 - [Ambito della repository](docs/REPOSITORY_SCOPE.md)
 
