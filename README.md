@@ -100,6 +100,8 @@ Le seguenti schermate mostrano tre momenti della demo, nell'ordine: distruzione 
 - Gestione della telecamera.
 - Audio Manager, mixer e sound design contestuale.
 - De-allocazione dinamica del pavimento: le singole piattaforme si disattivano/scompaiono e successivamente ricompaiono e risalgono.
+- Sincronizzazione di hitbox, attacchi, scansioni e spari tramite Animation Events.
+- Sequenza conclusiva Tabula Rasa, con white-out e terminale testuale.
 
 ## Art direction e asset
 
