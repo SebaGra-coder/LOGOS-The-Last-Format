@@ -12,7 +12,7 @@ Il lavoro individuale ha incluso:
 - Modellazione degli asset 3D.
 - Costruzione manuale dei livelli.
 - Integrazione delle animazioni.
-- Effetti particellari creati direttamente in Unity, realizzazione e configurazione degli effetti visivi e integrazione tecnica.
+- Effetti particellari creati direttamente in Unity, realizzazione e configurazione degli effetti visivi e integrazione tecnica. Tra gli elementi documentati: la trasformazione Vettore/Aster e la resa ambientale del Void; per i dettagli, consulta [Effetti visivi, particellari e shader](VFX_AND_SHADERS.md).
 - Registrazione diretta di alcuni effetti, montaggio e composizione di effetti sonori con Adobe Audition, generazione di musica e audio ambientale con strumenti di intelligenza artificiale e integrazione in Unity.
 - Creazione della build Windows.
 
