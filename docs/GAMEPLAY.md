@@ -64,6 +64,10 @@ La demo presenta quattro avversari identificati nella documentazione visiva:
 
 ## Livelli e ambienti
 
+Le concept art e le palette cromatiche dei livelli sono state pianificate con il supporto di Gemini. La disposizione delle piattaforme, i percorsi, gli ostacoli, il posizionamento dei nemici e gli asset impiegati nella costruzione sono stati invece progettati e realizzati manualmente dall'autore. Gli asset ambientali sono stati modellati in Blender e assemblati in Unity.
+
+Per una descrizione del processo, consulta [Level design e costruzione degli ambienti](LEVEL_DESIGN.md).
+
 ### Livello 1 – Tutorial
 
 La prima area introduce il giocatore al percorso e alle meccaniche di base. È caratterizzata da una palette prevalentemente celeste.
