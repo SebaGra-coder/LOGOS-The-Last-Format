@@ -24,11 +24,12 @@ Per maggiori dettagli, consulta [Pipeline di modellazione, rigging e animazione 
 
 ## Audio e sound design
 
-- **Registrazioni originali:** alcuni effetti sono stati ottenuti registrando direttamente oggetti o situazioni reali con un registratore.
-- **Librerie esterne:** altri suoni sono stati scaricati da una piattaforma che offre raccolte audio presentate come liberamente utilizzabili. La piattaforma e le licenze specifiche non sono ancora identificate in questa documentazione.
-- **Adobe Audition:** utilizzato per assemblare, montare e combinare le registrazioni originali con i suoni scaricati.
+- **Effetti sonori:** composti combinando registrazioni originali di oggetti e situazioni reali con suoni scaricati da una piattaforma di raccolte audio presentate come liberamente utilizzabili.
+- **Adobe Audition:** utilizzato per montare e sovrapporre le diverse sorgenti, creando effetti specifici per personaggi, nemici e azioni di gioco.
+- **Musica ed effetti ambientali:** generati con il supporto di strumenti di intelligenza artificiale. Il servizio specifico non è indicato.
+- **Licenze audio:** la piattaforma di provenienza dei suoni esterni e i termini delle singole risorse non sono ancora identificati in questa documentazione.
 
-Per maggiori dettagli, consulta [Pipeline audio e sound design](AUDIO_PIPELINE.md).
+Per esempi di sound design composito e dettagli, consulta [Pipeline audio e sound design](AUDIO_PIPELINE.md).
 
 ## Supporto allo sviluppo
 
