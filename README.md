@@ -113,13 +113,17 @@ I materiali sono stati creati manualmente e non sono state utilizzate texture pe
 
 I livelli sono stati costruiti manualmente combinando asset 3D, prefab e strumenti Tilemap. Le concept art e le palette cromatiche sono state pianificate con il supporto di Gemini; distribuzione delle piattaforme, percorsi, ostacoli, posizionamento dei nemici e asset di costruzione sono stati realizzati manualmente. Approfondisci il [processo di level design](docs/LEVEL_DESIGN.md).
 
+## Interfaccia
+
+Menu, finestre tutorial, schede informative dei nemici e gli altri elementi UI sono stati realizzati direttamente con **Unity UI**. L'interfaccia è stata completata nella fase finale del progetto, dando priorità alla presenza e alla funzionalità degli elementi rispetto alla rifinitura visiva. Per approfondire, consulta la [documentazione dell'interfaccia](docs/UI_AND_UX.md).
+
 ## Audio
 
 Gli effetti sonori di personaggi e nemici sono stati costruiti combinando registrazioni originali e suoni scaricati da una libreria audio, montati con **Adobe Audition**. Musica ed effetti ambientali sono stati invece generati con il supporto di **Gemini**. Per gli esempi e i dettagli consulta la [pipeline audio e sound design](docs/AUDIO_PIPELINE.md). Un sistema contestuale regola il volume dei nemici in base alla distanza dal giocatore; il comparto è gestito anche tramite un mixer principale.
 
 ## Tecnologie
 
-Unity 6 · C# · Blender · Mixamo · Adobe Audition · Unity Particle System · Unity Input System · AI Navigation / NavMesh · Coroutine · Object Pooling · Prefab · Tilemap · Shader · Inno Setup.
+Unity 6 · C# · Blender · Mixamo · Adobe Audition · Unity UI · Unity Particle System · Unity Input System · AI Navigation / NavMesh · Coroutine · Object Pooling · Prefab · Tilemap · Shader · Inno Setup.
 
 ## Stato e limitazioni
 
@@ -137,6 +141,7 @@ Il sistema completo di progressione e potenziamento previsto dal Game Design Doc
 - [Pipeline di modellazione e asset 3D](docs/ART_PIPELINE.md)
 - [Pipeline audio e sound design](docs/AUDIO_PIPELINE.md)
 - [Effetti visivi, particellari e shader](docs/VFX_AND_SHADERS.md)
+- [Interfaccia e UI](docs/UI_AND_UX.md)
 - [Level design e costruzione degli ambienti](docs/LEVEL_DESIGN.md)
 - [Stato del progetto](docs/PROJECT_STATUS.md)
 - [Crediti e risorse](docs/CREDITS.md)
