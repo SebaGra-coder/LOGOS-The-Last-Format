@@ -108,7 +108,7 @@ flowchart TD
     K --> L[Tremolio e sfarfallio]
     L --> M[Disattiva renderer]
     M --> N[Invoca eventoFineMorte]
-    N --> O[Callback finale configurata]
+    N --> O[Destroy(gameObject) nella build finale]
 ```
 
 ### Sequenza di de-allocazione
@@ -192,6 +192,8 @@ Ogni voce di un'ondata definisce un centro di spawn, un prefab, una quantità e 
 - lancia un raycast verso il basso per trovare il layer del pavimento entro **10 unità**;
 - effettua fino a **10 tentativi**;
 - crea il prefab con `Instantiate` e lo aggiunge alla lista dei nemici attivi.
+
+Se nessuno dei dieci raycast individua una piastrella, `TrovaPosizioneValida` restituisce il centro del punto di spawn come fallback. Il gestore può quindi istanziare il nemico al centro anche quando non è stato trovato un punto di appoggio valido.
 
 Il controllo dell'ondata considera concluso l'incontro quando la lista non contiene più riferimenti validi e attivi. Per questo la rimozione definitiva dei nemici con `Destroy` nella build finale consente al gestore di riconoscere che l'ondata è terminata.
 
