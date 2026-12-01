@@ -40,9 +40,7 @@ Il risultato è quindi un sound design ibrido: alcune sorgenti sono state regist
 
 ## Audio ambientale e musica
 
-Gli effetti ambientali e le musiche sono stati creati con il supporto di strumenti di intelligenza artificiale. Questa produzione è distinta dagli effetti sonori compositi di combattimento e dei personaggi descritti sopra.
-
-Lo strumento o servizio di generazione utilizzato non è specificato nella documentazione attuale.
+Gli effetti ambientali e le musiche sono stati creati con il supporto di **Gemini**. Questa produzione è distinta dagli effetti sonori compositi di combattimento e dei personaggi descritti sopra.
 
 ## Integrazione nel gioco
 
