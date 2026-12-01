@@ -18,7 +18,7 @@ Il lavoro individuale ha incluso:
 
 ## Workflow
 
-Notion è stato utilizzato come planner. Gemini è stato utilizzato come supporto per parti della base del codice e del workflow. Il progetto non ha adottato un workflow Git/GitHub durante lo sviluppo originario.
+Notion è stato utilizzato come planner. Gemini è stato utilizzato come supporto per la pianificazione delle concept art e delle palette cromatiche dei livelli, oltre che per alcune parti della base del codice e del workflow. La progettazione concreta e la costruzione dei livelli — distribuzione delle piattaforme, percorsi, ostacoli, posizionamento dei nemici e asset ambientali — sono state svolte manualmente dall'autore. Per i dettagli, consulta [Level design e costruzione degli ambienti](LEVEL_DESIGN.md). Il progetto non ha adottato un workflow Git/GitHub durante lo sviluppo originario.
 
 La build Windows è stata realizzata con Unity e confezionata tramite Inno Setup.
 
