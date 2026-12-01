@@ -107,6 +107,8 @@ Le seguenti schermate mostrano tre momenti della demo, nell'ordine: distruzione 
 
 Il gioco adotta uno stile low-poly / poly-art, con architetture geometriche, piattaforme modulari e contrasti cromatici. **Blender** è stato utilizzato per modellare manualmente i nemici (ad eccezione delle mesh base di Aster e Critical Failure), gli asset ambientali e gli altri oggetti presenti nel gioco. Le mesh base di Aster e Critical Failure sono state reperite online e successivamente adattate, intervenendo su corpo, testa e vestiario.
 
+Gli effetti particellari sono stati realizzati direttamente in Unity, inclusi quelli della trasformazione Vettore/Aster. Per la resa ambientale, il Void è rappresentato da un grande elemento posto sotto i livelli per simulare la nebbia e il senso di profondità. Per i dettagli consulta la [documentazione degli effetti visivi](docs/VFX_AND_SHADERS.md).
+
 I materiali sono stati creati manualmente e non sono state utilizzate texture per i modelli descritti. Il rigging è stato realizzato tramite **Mixamo**, tranne quello di Memory Leak, eseguito manualmente. Per le animazioni, camminata e idle di Aster, Critical Failure e Logic Error provengono da Mixamo; gli attacchi, tranne quello di Aster, sono stati realizzati manualmente. Camminata e attacco di Memory Leak sono stati animati manualmente in Blender. Per i dettagli consulta la [pipeline di modellazione, rigging e animazione 3D](docs/ART_PIPELINE.md).
 
 I livelli sono stati costruiti manualmente combinando asset 3D, prefab e strumenti Tilemap. Le concept art e le palette cromatiche sono state pianificate con il supporto di Gemini; distribuzione delle piattaforme, percorsi, ostacoli, posizionamento dei nemici e asset di costruzione sono stati realizzati manualmente. Approfondisci il [processo di level design](docs/LEVEL_DESIGN.md).
@@ -117,7 +119,7 @@ Gli effetti sonori di personaggi e nemici sono stati costruiti combinando regist
 
 ## Tecnologie
 
-Unity 6 · C# · Blender · Mixamo · Adobe Audition · Unity Input System · AI Navigation / NavMesh · Coroutine · Object Pooling · Prefab · Tilemap · Shader · Particle System · Inno Setup.
+Unity 6 · C# · Blender · Mixamo · Adobe Audition · Unity Particle System · Unity Input System · AI Navigation / NavMesh · Coroutine · Object Pooling · Prefab · Tilemap · Shader · Particle System · Inno Setup.
 
 ## Stato e limitazioni
 
@@ -134,6 +136,7 @@ Il sistema completo di progressione e potenziamento previsto dal Game Design Doc
 - [Processo di sviluppo](docs/DEVELOPMENT.md)
 - [Pipeline di modellazione e asset 3D](docs/ART_PIPELINE.md)
 - [Pipeline audio e sound design](docs/AUDIO_PIPELINE.md)
+- [Effetti visivi, particellari e shader](docs/VFX_AND_SHADERS.md)
 - [Level design e costruzione degli ambienti](docs/LEVEL_DESIGN.md)
 - [Stato del progetto](docs/PROJECT_STATUS.md)
 - [Crediti e risorse](docs/CREDITS.md)
