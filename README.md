@@ -113,7 +113,7 @@ I livelli sono stati costruiti manualmente combinando asset 3D, prefab e strumen
 
 ## Audio
 
-Il sound design combina registrazioni realizzate direttamente dall'autore e risorse audio scaricate da una piattaforma di librerie audio utilizzabili liberamente. I suoni sono stati assemblati e montati con **Adobe Audition** e successivamente integrati nei sistemi audio di Unity. Per i dettagli consulta la [pipeline audio e sound design](docs/AUDIO_PIPELINE.md). Un sistema contestuale regola il volume dei nemici in base alla distanza dal giocatore; il comparto è gestito anche tramite un mixer principale.
+Gli effetti sonori di personaggi e nemici sono stati costruiti combinando registrazioni originali e suoni scaricati da una libreria audio, montati con **Adobe Audition**. Musica ed effetti ambientali sono stati invece generati con il supporto dell'intelligenza artificiale. Per gli esempi e i dettagli consulta la [pipeline audio e sound design](docs/AUDIO_PIPELINE.md). Un sistema contestuale regola il volume dei nemici in base alla distanza dal giocatore; il comparto è gestito anche tramite un mixer principale.
 
 ## Tecnologie
 
