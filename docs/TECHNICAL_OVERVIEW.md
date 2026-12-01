@@ -20,6 +20,7 @@ L'analisi è stata integrata con le conferme dell'autore sui collegamenti di sce
 
 - [Architettura dei sistemi di gioco](SYSTEM_ARCHITECTURE.md): flussi e dettagli tecnici dei sistemi principali.
 - [Mappa del codice C#](CODEBASE_MAP.md): inventario dei 36 file analizzati e delle relazioni principali.
+- [Scene, prefab e configurazioni Unity](SCENES_AND_PREFABS.md): collegamenti serializzati, valori effettivi, ondate e Animation Controller.
 
 ## Sistemi verificati
 
@@ -36,7 +37,7 @@ L'analisi è stata integrata con le conferme dell'autore sui collegamenti di sce
 - `NemicoBase` centralizza danno, integrità, feedback visivo, attivazione a distanza e morte.
 - `LogicErrorAI`, `MemoryLeakAI`, `RuntimeAI` e `CriticalAI` implementano comportamenti distinti.
 - `BugSpawner` e `GestoreArenaOndate` creano i nemici con `Instantiate`.
-- Alla morte viene eseguito l'effetto di de-allocazione visiva; il relativo `UnityEvent` finale è configurato per chiamare `Destroy(gameObject)`. I nemici non vengono restituiti a un pool.
+- Alla morte viene eseguito l'effetto di de-allocazione visiva. La configurazione del `UnityEvent` di morte richiede una precisazione: i prefab contenuti nell'archivio Unity allegato serializzano `SetActive(false)` per i quattro nemici, mentre l'autore ricorda `Destroy(gameObject)`. Il codice C# invoca un `UnityEvent` configurabile e non determina da solo quale callback venga eseguita. La differenza è documentata come discrepanza da verificare sulla build finale.
 
 ### Pooling e ambiente
 
@@ -69,5 +70,6 @@ L'autore ha confermato un errore presente nella programmazione originale: le des
 - Sono presenti bug non bloccanti, tra cui l'incongruenza delle schede di Logic Error e Runtime Exception.
 - Non sono state effettuate ottimizzazioni specifiche delle prestazioni.
 - Il codice gameplay non è distribuito nella repository pubblica.
-- I valori effettivi dei componenti possono dipendere dalla configurazione dei prefab e dell'Inspector.
+- I valori effettivi dei componenti dipendono anche dai prefab e dall'Inspector; per esempio, il prefab Aster sovrascrive i default di dash e Stylus.
+- Gli Animation Event sono verificati nei file di animazione, ma l'evento dello Stylus va confrontato con i clip effettivamente assegnati al controller attivo.
 
