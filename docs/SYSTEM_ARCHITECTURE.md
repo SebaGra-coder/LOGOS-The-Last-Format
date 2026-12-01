@@ -266,6 +266,7 @@ Il comportamento è quindi una de-allocazione e riallocazione di singole piattaf
 - `SessionDataManager`: singleton persistente con un `HashSet<string>` di ID tutorial già attivati nella sessione.
 - `TutorialTrigger` e `TutorialWindowManager`: trigger con ID univoco, finestra testuale, effetto typewriter e pausa del tempo; Enter o Space chiudono la finestra.
 - `EnemyCardManager`: pannello UI che presenta nome e descrizione di un nemico, con animazione di entrata/uscita.
+  - È presente un'incongruenza confermata dall'autore: le etichette/descrizioni di Logic Error e Runtime Exception risultano scambiate nelle schede informative. Le classi AI e i rispettivi comportamenti descritti in questa pagina seguono invece il codice sorgente.
 - `OstacoliTrasparenti` (file `ObstacleCamera.cs`): usa BoxCast e SphereCast dalla telecamera verso Aster per trasformare in `ShadowsOnly` i MeshRenderer degli ostacoli che nascondono il personaggio.
 - `TabulaRasaManager`: gestisce la sequenza conclusiva della demo, con input mantenuto, white-out e comparsa di un terminale testuale. L'autore conferma che la sequenza viene effettivamente eseguita alla fine del gioco.
 
