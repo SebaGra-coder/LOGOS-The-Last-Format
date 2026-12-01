@@ -250,7 +250,7 @@ Il comportamento è quindi una de-allocazione e riallocazione di singole piattaf
 
 `Deallocazione` è distinta da `FloorDeallocation`: la prima gestisce la scomparsa visiva di un personaggio/entità. Congela l'Animator, alterna i renderer e applica un tremolio locale per la durata configurata (default **1,2 s**), poi invoca un `UnityEvent` chiamato `eventoFineMorte`.
 
-`NemicoBase.Morte()` avvia questo effetto. L'autore conferma che, terminata l'animazione di de-allocazione, il `UnityEvent` `eventoFineMorte` richiama `Destroy(gameObject)`: il GameObject del nemico viene quindi distrutto e non restituito a un pool.
+`NemicoBase.Morte()` avvia questo effetto. Il callback finale è definito dal `UnityEvent` configurato nel prefab. Nei quattro prefab nemici contenuti nell'archivio Unity allegato, il callback serializzato è `GameObject.SetActive(false)` sul GameObject del nemico. L'autore ricorda invece una configurazione con `Destroy(gameObject)`. Poiché il codice C# non impone una delle due callback e gli archivi possono rappresentare versioni differenti, la discrepanza resta da verificare sulla build finale.
 
 `TransizioneGlitchAster` gestisce boot, respawn e uscita dal livello con una schermata CRT creata dinamicamente. Per il respawn blocca i comandi, rende invisibile Aster, imposta il Rigidbody in modalità kinematic, teletrasporta il Player sulla posizione sicura, esegue lo sfarfallio e ripristina la fisica.
 
@@ -284,12 +284,10 @@ Non è presente un pool di nemici nei metodi di spawn inclusi: `BugSpawner` e `G
 
 L'autore conferma che, nella programmazione originale, le etichette e le descrizioni delle schede informative di `LogicErrorAI` e `RuntimeAI` sono state associate in modo incrociato: Logic Error e Runtime Exception risultano scambiati nella presentazione delle rispettive schede. Si tratta di un errore effettivamente presente nella demo, non di una scelta intenzionale di design. Le classi e i comportamenti descritti in questa pagina mantengono invece la corrispondenza ricavata dal codice.
 
-## 12. Aspetti da verificare con scene e prefab
+## 12. Collegamento con scene e prefab
 
-Il pacchetto contiene script e file `.meta`, ma non le scene, i prefab o gli Animator Controller. Restano quindi da verificare:
-- configurazione dettagliata della scena di test del pavimento e valori assegnati ai singoli gruppi di piastrelle;
-- valori realmente assegnati nell'Inspector, che possono differire dai default nello script;
+Le scene, i prefab, gli Animator Controller e i file di animazione sono analizzati separatamente in [Scene, prefab e configurazioni Unity](SCENES_AND_PREFABS.md). Questo documento distingue i comportamenti ricostruiti dal codice dai valori effettivamente serializzati nei prefab.
 
----
+Resta da riconciliare sulla build finale il callback di morte dei nemici: i prefab dell'archivio allegato impostano `SetActive(false)`, mentre l'autore ricorda `Destroy(gameObject)`. Il codice C# invoca il `UnityEvent` e lascia questa scelta alla configurazione del prefab.
 
-*Analisi basata sul contenuto del pacchetto Scripts.zip fornito dall'autore. I dettagli dipendenti da scene, prefab, Animator Controller o configurazioni Inspector sono indicati come non verificati.*
+*Analisi basata sui 36 file C# di Scripts.zip e incrociata con scene, prefab, Animator Controller e clip contenuti in Quello-richiesto.zip. I dettagli non presenti negli archivi sono indicati come non verificati.*
