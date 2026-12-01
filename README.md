@@ -113,7 +113,7 @@ I livelli sono stati costruiti manualmente combinando asset 3D, prefab e strumen
 
 ## Audio
 
-Gli effetti sonori di personaggi e nemici sono stati costruiti combinando registrazioni originali e suoni scaricati da una libreria audio, montati con **Adobe Audition**. Musica ed effetti ambientali sono stati invece generati con il supporto dell'intelligenza artificiale. Per gli esempi e i dettagli consulta la [pipeline audio e sound design](docs/AUDIO_PIPELINE.md). Un sistema contestuale regola il volume dei nemici in base alla distanza dal giocatore; il comparto è gestito anche tramite un mixer principale.
+Gli effetti sonori di personaggi e nemici sono stati costruiti combinando registrazioni originali e suoni scaricati da una libreria audio, montati con **Adobe Audition**. Musica ed effetti ambientali sono stati invece generati con il supporto di **Gemini**. Per gli esempi e i dettagli consulta la [pipeline audio e sound design](docs/AUDIO_PIPELINE.md). Un sistema contestuale regola il volume dei nemici in base alla distanza dal giocatore; il comparto è gestito anche tramite un mixer principale.
 
 ## Tecnologie
 
@@ -133,7 +133,6 @@ Il sistema completo di progressione e potenziamento previsto dal Game Design Doc
 - [Scene, prefab e configurazioni Unity](docs/SCENES_AND_PREFABS.md)
 - [Processo di sviluppo](docs/DEVELOPMENT.md)
 - [Pipeline di modellazione e asset 3D](docs/ART_PIPELINE.md)
-- [Pipeline audio e sound design](docs/AUDIO_PIPELINE.md)
 - [Pipeline audio e sound design](docs/AUDIO_PIPELINE.md)
 - [Level design e costruzione degli ambienti](docs/LEVEL_DESIGN.md)
 - [Stato del progetto](docs/PROJECT_STATUS.md)
