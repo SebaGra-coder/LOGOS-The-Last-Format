@@ -119,7 +119,7 @@ Gli effetti sonori di personaggi e nemici sono stati costruiti combinando regist
 
 ## Tecnologie
 
-Unity 6 · C# · Blender · Mixamo · Adobe Audition · Unity Particle System · Unity Input System · AI Navigation / NavMesh · Coroutine · Object Pooling · Prefab · Tilemap · Shader · Particle System · Inno Setup.
+Unity 6 · C# · Blender · Mixamo · Adobe Audition · Unity Particle System · Unity Input System · AI Navigation / NavMesh · Coroutine · Object Pooling · Prefab · Tilemap · Shader · Inno Setup.
 
 ## Stato e limitazioni
 
