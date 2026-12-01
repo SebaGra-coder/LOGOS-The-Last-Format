@@ -19,7 +19,7 @@ La mappa segue i nomi effettivi dei file nel pacchetto. Le descrizioni sono rica
 | `Vettore.cs` | Dash offensivo, consumo energia, swap di modello e collider |
 | `HitBoxVettore.cs` | Rilevamento dei nemici colpiti dal dash e deduplicazione per singolo dash |
 | `FlussoCromaticoManager.cs` | Stati cromatici e controllo dell'emissione del materiale |
-| `Deallocazione.cs` | Effetto di morte/de-allocazione visiva di un'entità e invocazione dell'UnityEvent; il callback dei prefab nemici allegati è `SetActive(false)` |
+| `Deallocazione.cs` | Effetto di morte/de-allocazione visiva di un'entità e invocazione dell'UnityEvent; nella build finale l'evento elimina il nemico con `Destroy(gameObject)` |
 | `FloorDeallocation.cs` | Ciclo di vibrazione, caduta, disattivazione, riapparizione e risalita di una singola piastrella |
 | `GeneratorePavimento.cs` | Generazione della griglia e pool di piastrelle tramite Stack; usato anche in una scena di test per verificare zone con e senza de-allocazione |
 | `GestoreArenaOndate.cs` | Barriere, generazione configurata delle ondate, controllo dei nemici attivi e cambio scena |
@@ -88,7 +88,7 @@ Questa mappa è stata integrata con il controllo di scene, prefab e Animator Con
 
 ## Comportamento di morte confermato
 
-Il nemico esegue l'effetto di de-allocazione e al termine viene invocato l'UnityEvent. Nei prefab allegati il callback serializzato è `SetActive(false)` sul GameObject del nemico. L'autore ricorda invece `Destroy(gameObject)`: la differenza tra la configurazione dei prefab forniti e la build ricordata dall'autore resta da verificare. Nei metodi di spawn inclusi non è comunque presente un pool di nemici.
+Il nemico esegue l'effetto di de-allocazione e al termine viene invocato l'UnityEvent. Nella build finale confermata dall'autore il callback elimina definitivamente il GameObject tramite `Destroy(gameObject)`. I prefab dell'archivio Unity fornito serializzano invece `SetActive(false)`: sono quindi una configurazione non coincidente con quella della build finale. Nei metodi di spawn inclusi non è presente un pool di nemici.
 
 ## Incongruenza nota nelle schede
 
