@@ -27,13 +27,13 @@ Il rigging dei personaggi è stato realizzato tramite **Mixamo**, con un'eccezio
 
 ## Animazioni
 
-Le animazioni non provengono tutte dalla stessa fonte. La pipeline combina animazioni di base ottenute da Mixamo e animazioni create manualmente in Blender.
+Le animazioni combinano clip ottenute da Mixamo e animazioni realizzate manualmente. La provenienza varia in base al personaggio e al tipo di movimento.
 
-- **Aster:** animazioni di camminata e idle ottenute da Mixamo; animazione di attacco non realizzata manualmente.
+- **Aster:** animazioni di camminata e idle ottenute da Mixamo. L'animazione di attacco non è stata realizzata manualmente; la sua provenienza non viene specificata in questa documentazione.
 - **Critical Failure:** camminata e idle ottenute da Mixamo; attacco realizzato manualmente.
 - **Logic Error:** camminata e idle ottenute da Mixamo; attacco realizzato manualmente.
-- **Memory Leak:** camminata e attacco realizzati manualmente in Blender.
-- **Altri personaggi:** le animazioni di attacco, ad eccezione di Aster, sono state realizzate manualmente. Per le animazioni di idle e movimento non specificate qui non viene attribuita una fonte.
+- **Memory Leak:** rigging, camminata e attacco realizzati manualmente in Blender.
+- **Runtime Exception:** animazione di attacco realizzata manualmente. La provenienza delle animazioni di camminata e idle non viene specificata in questa documentazione.
 
 La distinzione tra rigging e animazione è intenzionale: ad esempio, Memory Leak ha sia rigging sia animazioni di camminata e attacco realizzati manualmente.
 
