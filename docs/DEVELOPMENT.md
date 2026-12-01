@@ -13,7 +13,7 @@ Il lavoro individuale ha incluso:
 - Costruzione manuale dei livelli.
 - Integrazione delle animazioni.
 - Shader, effetti particellari e integrazione tecnica.
-- Sound design e gestione audio.
+- Registrazione diretta di alcuni effetti, montaggio e composizione audio con Adobe Audition, sound design e integrazione in Unity.
 - Creazione della build Windows.
 
 ## Workflow
