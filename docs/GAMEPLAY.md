@@ -114,6 +114,10 @@ La de-allocazione dinamica agisce sulle singole piattaforme: queste si disattiva
 
 La demo termina con la sequenza **Tabula Rasa**, gestita da `TabulaRasaManager`: l'input mantenuto attiva la sequenza conclusiva, seguita dal white-out e dalla comparsa del terminale testuale.
 
+## Interfaccia e tutorial
+
+Il menu, le finestre tutorial, le schede informative dei nemici e gli altri elementi dell'interfaccia sono stati realizzati con Unity UI. Questi elementi sono stati sviluppati nella fase conclusiva del progetto e hanno ricevuto una rifinitura visiva limitata rispetto ad altri sistemi. Per i dettagli consulta [Interfaccia e UI](UI_AND_UX.md).
+
 ## Approfondimento tecnico
 
 Per i diagrammi delle sequenze operative di combattimento, Vettore, morte nemici, piattaforme, arene, respawn e Tabula Rasa, consulta [Flussi di gameplay](GAMEPLAY_FLOWS.md).
