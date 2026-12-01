@@ -4,21 +4,23 @@
 
 **Sebastiano Gravili – MONAD STUDIO**
 
-Responsabilità individuali: game design, programmazione, modellazione e adattamento degli asset 3D, level design, integrazione tecnica, sound design e creazione della build.
+Responsabilità individuali: game design, programmazione, modellazione e adattamento degli asset 3D, level design, creazione di alcune animazioni, integrazione tecnica, sound design e creazione della build.
 
 ## Modellazione e asset 3D
 
 - **Blender:** modellazione manuale dei nemici (con eccezione delle mesh base di Aster e Critical Failure), degli asset ambientali e degli altri oggetti presenti nel gioco; creazione manuale dei materiali.
-- **Aster e Critical Failure:** mesh base del corpo reperite online e successivamente adattate, intervenendo su corpo, testa e vestiario. Le fonti originali non sono ancora identificate in questa documentazione.
+- **Aster e Critical Failure:** mesh base del corpo reperite online e successivamente adattate, intervenendo su corpo, testa e vestiario. Secondo le informazioni disponibili all'autore, le risorse erano distribuite con una licenza che consentiva l'utilizzo non commerciale ma escludeva quello commerciale.
 - **Texture:** non utilizzate per i modelli descritti; l'aspetto è realizzato attraverso materiali.
 - **Rigging:** Mixamo per i personaggi, con eccezione di Memory Leak, il cui rigging è stato realizzato manualmente.
 
-Per maggiori dettagli sulla pipeline, consulta [Pipeline di modellazione e asset 3D](ART_PIPELINE.md).
-
 ## Animazioni
 
-- Mixamo: risorse di animazione e workflow.
-- Unity: animazioni integrate utilizzate nel progetto.
+- **Mixamo:** animazioni di camminata e idle per Aster, Critical Failure e Logic Error.
+- **Blender:** animazioni di attacco realizzate manualmente per i personaggi diversi da Aster; camminata e attacco di Memory Leak realizzati manualmente.
+- **Aster:** l'animazione di attacco non rientra tra quelle realizzate manualmente.
+- Per le animazioni non specificate in questa sintesi non viene attribuita una provenienza.
+
+Per maggiori dettagli, consulta [Pipeline di modellazione, rigging e animazione 3D](ART_PIPELINE.md).
 
 ## Audio
 
@@ -31,4 +33,4 @@ Il sound design combina risorse audio reperite online con suoni creati, modifica
 
 ## Nota sui diritti
 
-Questa documentazione non trasferisce né dichiara la titolarità di risorse di terze parti. Le fonti originali e le licenze delle mesh di base di Aster e Critical Failure non sono specificate nelle informazioni attualmente documentate. Prima di distribuire pubblicamente la build o asset estratti dal progetto, recuperare i riferimenti originali e verificare le rispettive licenze e condizioni d'uso.
+Questa documentazione non trasferisce né dichiara la titolarità di risorse di terze parti. Il nome esatto della licenza e i riferimenti originali delle mesh base di Aster e Critical Failure non sono ancora riportati. Prima di una distribuzione commerciale o della redistribuzione di asset, recuperare le fonti originali e verificare le rispettive licenze e condizioni d'uso.
