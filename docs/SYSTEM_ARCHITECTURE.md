@@ -1,158 +1,276 @@
 # Architettura dei sistemi di gioco
 
-## Scopo e livello di dettaglio
+## Scopo e provenienza
 
-Questo documento descrive l'architettura **funzionale** della demo di LOGOS – The Last Format: responsabilità dei principali sistemi e loro relazioni osservabili a livello di gameplay.
+Questa pagina descrive l'architettura tecnica ricostruita dal pacchetto sorgente `Assets/Scripts` fornito per l'analisi, insieme alle informazioni documentate sul progetto.
 
-Non è una mappa delle classi C# né un diagramma delle dipendenze reali tra script. Il codice gameplay completo non è pubblicato in questa repository; per questo motivo non vengono attribuiti nomi di classi, metodi, eventi o interfacce che non possano essere verificati.
+I dettagli qui riportati sono quindi più specifici della precedente vista funzionale. La repository pubblica continua a non distribuire il codice gameplay completo: nomi di classi, metodi e parametri provengono dal pacchetto analizzato, non da file C# pubblicati su GitHub.
 
-## Vista d'insieme
+La documentazione distingue:
+- **verificato nel codice:** implementazione visibile nei 36 file C# analizzati;
+- **configurazione esterna:** comportamenti dipendenti da Prefab, Animator Controller, UnityEvent o valori assegnati nell'Inspector, non inclusi nel pacchetto;
+- **non verificato:** dettagli che richiedono scene, prefab o conferma dell'autore.
 
-Il diagramma rappresenta i sistemi documentati e le relazioni funzionali tra di essi. Le frecce indicano un rapporto di utilizzo o di responsabilità, non necessariamente una chiamata diretta tra componenti.
+## 1. Vista d'insieme
+
+Il diagramma rappresenta i principali flussi funzionali. Le frecce indicano dipendenze o passaggi di responsabilità ricostruiti dal codice; non sono una promessa di chiamate dirette tra ogni coppia di componenti.
 
 ```mermaid
 flowchart TD
     Input[Unity Input System]
-    Aster[Aster: movimento e stato]
-    Combat[Combattimento]
-    Stylus[Stylus e combo]
-    Dash[Vettore di Collisione]
-    Damage[Gestione vita e danni]
+    Movement[PlayerMovement]
+    State[PlayerStateManager]
+    Chromatic[FlussoCromaticoManager]
+    Stylus[Stylus]
+    Dash[Vettore]
+    DashHit[HitBoxVettore]
+    Damage[IDamageable]
+    EnemyBase[NemicoBase]
+    EnemyAI[AI nemici]
+    Projectile[ProiettileAI]
+    Arena[GestoreArenaOndate]
+    Spawn[BugSpawner]
 
-    Spawn[Spawn dei nemici<br/>punti, quantità, raggio]
-    AI[AI e navigazione<br/>Unity NavMesh]
-    Enemies[Nemici e boss]
-    Pool[Object Pooling]
-    Arena[Lock-in arenas]
-    Waves[Gestione ondate]
+    FloorGen[GeneratorePavimento]
+    TilePool[Pool Stack piastrelle]
+    TileLife[FloorDeallocation]
+    DeathFx[Deallocazione]
+    AudioPool[AudioManagerGlobale]
+    LocalAudio[PlayerAudioManager / BossAudioManager]
 
-    World[Ambiente di gioco]
-    Platforms[De-allocazione piattaforme]
-    Respawn[Respawn]
-    Camera[Gestione telecamera]
-
-    Audio[Audio Manager]
-    Mixer[Audio Mixer]
-    Context[Volume contestuale<br/>in base alla distanza]
-
-    Input --> Aster
-    Aster --> Combat
-    Combat --> Stylus
-    Combat --> Dash
+    Input --> Movement
+    Movement --> Stylus
+    Movement --> Dash
+    State <--> Chromatic
     Stylus --> Damage
-    Dash --> Damage
-    Damage --> Aster
-    Damage --> Enemies
+    Dash --> DashHit
+    DashHit --> EnemyBase
+    Damage --> EnemyBase
+    EnemyBase --> DeathFx
+    EnemyAI --> EnemyBase
+    EnemyAI --> Projectile
+    Spawn --> EnemyBase
+    Arena --> EnemyBase
 
-    Spawn --> Enemies
-    AI --> Enemies
-    Pool -. riutilizzo degli oggetti .-> Enemies
-    Arena --> Waves
-    Waves --> Enemies
-
-    World --> Platforms
-    Platforms --> Respawn
-    Aster --> Respawn
-    Aster --> Camera
-
-    Audio --> Mixer
-    Mixer --> Context
-    Enemies --> Context
+    FloorGen --> TilePool
+    TilePool --> TileLife
+    Movement --> State
+    State --> TileLife
+    DeathFx --> AudioPool
+    TileLife --> AudioPool
+    LocalAudio --> AudioPool
+    EnemyBase --> AudioPool
 ```
 
-## Sistemi del protagonista
+## 2. Organizzazione del codice
 
-### Input e movimento
+Il pacchetto analizzato contiene 36 file C#.
 
-Il controllo di Aster utilizza Unity Input System. Il movimento del personaggio è separato dai sistemi di combattimento e dalla gestione degli stati del protagonista.
+| Area | Responsabilità |
+|---|---|
+| Script principali | Player, movimento, combattimento, stati, mondo, pavimento, telecamera e UI |
+| `Bug/` | Classe base nemici, AI specializzate, spawn, proiettili, danno e Death Zone |
+| `Audio/` | Pool audio globale e manager audio specifici per Player, boss e musica |
 
-### Combattimento
+La maggior parte dei sistemi è implementata come componenti `MonoBehaviour` applicati ai GameObject. Il collegamento tra componenti avviene soprattutto tramite riferimenti serializzati e ricerche con `GetComponent`, `GetComponentInChildren` e `GetComponentInParent`. Sono presenti anche singleton, l'interfaccia `IDamageable`, un `UnityEvent` per la conclusione della de-allocazione e la sottoscrizione all'evento `SceneManager.sceneLoaded` per rigenerare il pavimento.
 
-Il sistema di combattimento ravvicinato si basa su due strumenti:
+Nel pacchetto analizzato non risultano classi `ScriptableObject` dedicate ai dati di gameplay.
 
-- **Stylus:** arma per gli attacchi corpo a corpo e le combo.
-- **Vettore di Collisione:** dash offensivo che attraversa lo spazio e danneggia i nemici.
+Per l'inventario dei file e le responsabilità individuate, consulta [Mappa del codice](CODEBASE_MAP.md).
 
-La demo comprende anche la gestione della vita, dei danni e degli stati cromatici di Aster. Sono presenti effetti particellari associati al dash.
+## 3. Player: input, movimento e stati
 
-## Sistema nemici
+### Input e locomozione
 
-### Navigazione e comportamento
+`PlayerMovement` legge le action `Move`, `Attack` e `Aim` da un `InputActionAsset`. Il movimento è relativo alla telecamera: i vettori forward e right della camera vengono proiettati sul piano orizzontale, normalizzati e combinati con l'input.
 
-La navigazione dei nemici utilizza Unity NavMesh. I nemici hanno comportamenti distinti; per **Critical Failure**, il comportamento documentato comprende inseguimento e dash offensivo. Il boss è una controparte di Aster e non utilizza lo Stylus.
+La fisica è gestita con un `Rigidbody`:
+- il movimento aggiorna la velocità orizzontale in `FixedUpdate`;
+- la componente verticale della velocità viene mantenuta durante la normale locomozione;
+- la rotazione usa `Rigidbody.MoveRotation` e interpolazione;
+- la rotazione fisica automatica è bloccata.
 
-### Spawn
+Quando è attivo il puntamento, la direzione viene calcolata proiettando un ray dal mouse su un piano orizzontale all'altezza del Rigidbody. Il personaggio conserva inoltre l'ultima direzione utile, riutilizzata dal dash.
 
-Lo spawn randomico nel mondo utilizza punti predefiniti e parametri configurabili per quantità e raggio. Questa descrizione riguarda il sistema di spawn documentato e non implica che l'intero livello venga generato proceduralmente.
+Il movimento viene sospeso durante il consolidamento dello Stylus, il dash, il knockback o quando `comandiBloccati` è attivo. Sono presenti coroutine per rallentamento e knockback.
 
-### Object Pooling
+### Energia e condizione di fallimento
 
-È implementato un sistema di Object Pooling per riutilizzare gli oggetti, incluso il ciclo di gestione dei nemici. La repository non contiene il codice necessario per descrivere in dettaglio le politiche di creazione, attivazione, disattivazione o dimensionamento del pool.
+`PlayerStateManager` contiene una risorsa energetica inizializzata a **100/100**. Il codice mostra:
+- costo del Vettore: **35** unità;
+- ricarica per ogni bersaglio colpito con lo Stylus: **20** unità;
+- limite massimo pari a `energiaMassima`.
 
-## Arene e progressione della demo
+Nel pacchetto non è presente un campo HP del giocatore né una sottrazione di punti vita generica. La gestione del fallimento documentata dal codice riguarda soprattutto il glitch e le cadute:
+- una caduta sotto la quota Y = **-10** avvia la procedura di respawn;
+- il contatore consente due cadute recuperabili; al raggiungimento della terza viene avviato il Game Over;
+- cadere mentre lo stato glitch è attivo provoca direttamente il Game Over;
+- ricevere un nuovo glitch mentre `statoGlitch` è già attivo richiama il Game Over;
+- lo stato glitch viene normalmente resettato dopo **3 secondi**.
 
-Le arene sono predisposte e utilizzano un sistema di **lock-in** e gestione delle ondate. Il completamento dell'arena consente di proseguire verso l'area successiva.
+Per il respawn viene conservata l'ultima posizione registrata sopra una piastrella stabile. La ricerca usa `Physics.OverlapSphere` sul layer `Piastrella` e seleziona il componente `FloorDeallocation` più vicino nello stato `Stabile`. Se non viene trovata una piastrella, il codice usa una posizione di fallback (0, 1, 0).
 
-La demo comprende tre livelli e un'arena finale dedicata allo scontro con Critical Failure. Il sistema completo di progressione e potenziamento descritto nel Game Design Document non è stato implementato.
+`PlayerCollision` registra la posizione sicura quando Aster collide con una piastrella stabile e non è in dash. Nel file analizzato è presente anche il campo `cooldownDanno`, ma non viene utilizzato nel codice fornito.
 
-## Ambiente dinamico
+### Feedback cromatico
 
-La de-allocazione ambientale agisce sulle singole piattaforme. Il ciclo visibile nella demo è:
+`FlussoCromaticoManager` gestisce tre stati: `Stabile`, `Sovraccarico` e `Glitch`. Ogni stato seleziona un colore HDR applicato alla proprietà `_EmissionColor` del materiale. Il componente espone anche coroutine per flash e picchi luminosi.
 
-1. Le piattaforme sono presenti nell'ambiente.
-2. Le singole piattaforme si disattivano e scompaiono.
-3. Successivamente ricompaiono e risalgono.
+## 4. Combattimento di Aster
 
-Non si tratta di generazione o distruzione procedurale dell'intero livello. Le piattaforme sono elementi dei livelli costruiti manualmente.
+### Stylus
 
-## Vita, fallimento e respawn
+`Stylus` gestisce una combo ciclica di tre attacchi:
+- finestra massima tra attacchi: **0,8 s**;
+- input buffer: **0,25 s**;
+- durata del fendente: **0,6 s**;
+- consolidamento dopo il terzo attacco: **1,5 s**;
+- danno configurato per colpo: **1**;
+- energia recuperata per bersaglio colpito: **20**.
 
-Il respawn è previsto in due casi documentati:
+L'animator viene pilotato tramite il parametro intero `ComboStep` e il trigger `EseguiColpo`. Il collider dell'arma viene attivato/disattivato tramite metodi pubblici. Durante un fendente, un `HashSet<IDamageable>` impedisce di danneggiare più volte lo stesso bersaglio nello stesso attacco. Il danno passa attraverso l'interfaccia `IDamageable`, implementata dalla classe base dei nemici.
 
-- Aster cade fuori dal mondo.
-- Si verifica il Game Over.
+Il terzo colpo avvia il consolidamento: Aster entra nello stato cromatico `Sovraccarico`, viene riprodotta la sequenza audio dedicata e, alla fine, combo e stato vengono ripristinati.
 
-Non sono presenti checkpoint intermedi.
+### Vettore di Collisione
 
-## Telecamera, rendering e audio
+`Vettore` usa l'ultima direzione di movimento/mira di Aster, con fallback verso `transform.forward`. Il dash:
+1. verifica la disponibilità di almeno **35** unità di energia;
+2. interrompe un eventuale attacco Stylus in corso;
+3. disattiva il collider umano e abilita quello del modello-dardo;
+4. attiva particelle e una trasformazione visiva;
+5. applica una velocità di dash configurata a **10** per **0,2 s**;
+6. blocca temporaneamente la posizione verticale del Rigidbody;
+7. ripristina modello e collider al termine.
 
-### Telecamera
+Il danno del dash è configurato a **2**. `HitBoxVettore` rileva i nemici tramite trigger e mantiene una lista dei `NemicoBase` già colpiti, svuotata quando la hitbox viene riattivata: lo stesso nemico non riceve più colpi durante il medesimo dash.
 
-La demo include un sistema di gestione della telecamera.
+## 5. Nemici e combattimento avversario
 
-### Rendering e VFX
+### Classe base e contratto danno
 
-Sono presenti shader utilizzate per la resa cromatica di elementi dell'altare e delle colonne nell'arena finale. Gli effetti particellari sono associati anche al dash del giocatore. Il comparto shader e VFX nel complesso è parziale.
+`NemicoBase` implementa `IDamageable` e centralizza:
+- recupero di `NavMeshAgent` e Animator;
+- ricerca del Player tramite tag;
+- attivazione dell'AI quando il Player entra nel raggio configurato (default **15**);
+- integrità del nemico e sottrazione del danno;
+- flash emissivo;
+- morte, arresto delle coroutine, suono e avvio di `Deallocazione`.
 
-### Audio
+Le AI specializzate derivano da questa classe.
 
-Il progetto include un Audio Manager e un mixer principale. Il volume dei nemici viene regolato in funzione della distanza dal giocatore. Il sound design combina risorse esterne con suoni creati, modificati e mixati dall'autore.
+### Logic Error
 
-## Limiti e aspetti non documentati
+`LogicErrorAI` insegue Aster fino alla distanza di arresto del NavMeshAgent. L'attacco viene eseguito tramite coroutine e Animator. La durata viene ricavata dalla clip configurata (default nome `Attack`); se non è trovata, viene mantenuto il valore predefinito di **1,5 s**.
 
-I seguenti dettagli non sono ricostruibili dalla versione pubblica della repository e non vengono quindi assunti in questo documento:
+Il metodo pubblico `Scansion()` cerca il Player entro un raggio configurato (default **3,5**) sul layer `Player`: applica lo stato glitch e il knockback (forza predefinita **15**).
 
-- nomi e responsabilità delle singole classi C#;
-- API, eventi, delegate e interfacce tra script;
-- algoritmo preciso dello spawn e distribuzione dei punti;
-- struttura interna e dimensionamento dell'Object Pool;
-- valori numerici di danno, velocità, cooldown e parametri AI;
-- dettagli di serializzazione, salvataggio e gestione delle scene.
+### Memory Leak
 
-Il sistema completo di progressione non è implementato; UI/HUD e menu sono parziali. Sono presenti alcuni bug non bloccanti e non sono state effettuate ottimizzazioni specifiche delle prestazioni.
+`MemoryLeakAI` insegue il Player e attacca quando la distanza raggiunge la stopping distance del NavMeshAgent più **0,2**. Il cooldown tra gli attacchi è configurato a **1,5 s**. Durante l'attacco si ferma e continua a orientarsi verso Aster.
 
-## Ambiente tecnico
+Il collider della bocca viene disabilitato all'avvio e sono esposti metodi pubblici per abilitarlo/disabilitarlo. `BoccaMemory` gestisce il trigger della bocca e applica il glitch al Player con un intervallo minimo di **0,3 s** tra attivazioni.
 
-La configurazione del progetto pubblicata indica:
+### Runtime Exception
 
-- Unity Editor **6000.3.16f1**;
-- Universal Render Pipeline **17.3.0**;
-- Input System **1.19.0**;
-- AI Navigation **2.0.12**;
-- C#.
+`RuntimeAI` insegue Aster con NavMesh e passa all'attacco quando il percorso è completato e la distanza residua raggiunge la stopping distance. Durante la mira ruota gradualmente verso il bersaglio, mirando a un punto circa un metro sopra la posizione del Player.
 
-I riferimenti di configurazione sono disponibili in [Packages/manifest.json](../Packages/manifest.json) e [ProjectVersion.txt](../ProjectSettings/ProjectVersion.txt).
+Il metodo pubblico `SparaDallaMano()` genera il prefab del dardo dal punto di fuoco, orientandolo verso il bersaglio. `ProiettileAI` muove il dardo in avanti, ha una durata predefinita di **3 s** e, quando colpisce il Player, applica un rallentamento di **2 s**, attiva il glitch e distrugge il proiettile.
+
+### Critical Failure
+
+`CriticalAI` usa una macchina a stati con inseguimento, caricamento, scatto e recupero. L'attacco parte entro un raggio configurato a **7**:
+- caricamento standard: **0,6 s**;
+- dash: circa **0,35 s**;
+- probabilità standard di doppio scatto: **40%**;
+- la Death Zone è abilitata durante lo scatto;
+- il movimento usa NavMesh, incrementando temporaneamente velocità e accelerazione;
+- il boss cambia modello e attiva particelle durante la trasformazione.
+
+Sotto il **50% degli HP iniziali** entra nella fase Frenesia: il tempo di caricamento e quello di vulnerabilità vengono moltiplicati per **0,2**, la probabilità di doppio scatto sale al **75%**, la forza d'attacco aumenta di **15** e il materiale passa a un'emissione viola HDR.
+
+`DeathZone` attiva il glitch di Aster al contatto, ma ignora il contatto quando il Player è nel dash Vettore.
+
+## 6. Spawn, arene e ondate
+
+### BugSpawner
+
+`BugSpawner` supporta aree configurate manualmente e ricerca automatica di punti di spawn tramite tag. Le regole automatiche associano un tag a un prefab, numero massimo di nemici e raggio.
+
+Per ogni nemico viene scelta una posizione casuale all'interno di un cerchio; un raycast parte da **5 unità** sopra il candidato e cerca il layer del pavimento entro **10 unità**. Vengono effettuati fino a **10 tentativi**. Il codice crea i nemici con `Instantiate`.
+
+### GestoreArenaOndate
+
+`GestoreArenaOndate` usa un trigger per avviare l'arena. All'ingresso di Aster attende, attiva le barriere fisiche, poi genera l'ondata configurata. Ogni ondata contiene una lista di punti con prefab, quantità e raggio di dispersione.
+
+Durante l'arena il gestore rimuove dalla lista i riferimenti null o non attivi. Quando non restano nemici:
+- attende il tempo configurato tra ondate (default **2 s**) e genera quella successiva;
+- dopo l'ultima ondata attende il ritardo finale (default **2 s**) e carica la scena successiva.
+
+Anche questo gestore crea i nemici tramite `Instantiate`.
+
+## 7. Pavimento: generazione e ciclo delle piastrelle
+
+### Generatore e pool
+
+`GeneratorePavimento` è un singleton che genera una griglia e riutilizza le piastrelle tramite uno `Stack<GameObject>`. Il pool viene inizializzato con **300** prefab di piastrella (valore predefinito dell'Inspector). La griglia runtime usa `initFloorSize = 30`, da cui derivano **15 × 15** posizioni potenziali. Il sistema evita di generare una piastrella se rileva già un collider sul layer `Piastrella`.
+
+Il generatore si iscrive a `SceneManager.sceneLoaded` e rigenera il pavimento al caricamento delle scene. Quando una piastrella viene restituita, viene spostata a Y = **60**, disattivata e reinserita nello stack.
+
+Nel codice è presente anche `TestGeneratorePavimento`, una variante di test con generazione Editor e configurazione bordi/centro; non è possibile stabilire dal solo pacchetto se sia attiva nelle scene della demo.
+
+### De-allocazione di una piastrella
+
+`FloorDeallocation` gestisce ogni piastrella individualmente tramite gli stati `Stabile`, `Instabile` e `Deallocato`. Quando Aster vi entra in collisione:
+1. la piastrella vibra per **1,5 s** con intensità predefinita **0,05**;
+2. scende di circa **15 unità** a velocità **10**;
+3. disattiva renderer e collider;
+4. resta disattivata per **2 s**;
+5. riattiva renderer e collider;
+6. risale fino alla posizione iniziale e completa un assestamento di **0,5 s**.
+
+Il comportamento è quindi una de-allocazione e riallocazione di singole piattaforme, non la generazione procedurale dell'intero livello.
+
+## 8. Morte visiva e transizioni
+
+`Deallocazione` è distinta da `FloorDeallocation`: la prima gestisce la scomparsa visiva di un personaggio/entità. Congela l'Animator, alterna i renderer e applica un tremolio locale per la durata configurata (default **1,2 s**), poi invoca un `UnityEvent` chiamato `eventoFineMorte`.
+
+`NemicoBase.Morte()` avvia questo effetto. La destinazione dell'evento finale (per esempio distruzione, disattivazione o restituzione a un pool) è assegnata nell'Inspector e non è ricavabile dal solo file C#.
+
+`TransizioneGlitchAster` gestisce boot, respawn e uscita dal livello con una schermata CRT creata dinamicamente. Per il respawn blocca i comandi, rende invisibile Aster, imposta il Rigidbody in modalità kinematic, teletrasporta il Player sulla posizione sicura, esegue lo sfarfallio e ripristina la fisica.
+
+## 9. Audio e servizi globali
+
+`AudioManagerGlobale` è un singleton con un pool predefinito di **15 AudioSource 3D**. Le sorgenti sono riutilizzate quando non stanno riproducendo audio; supportano pitch casuale e routing verso un AudioMixerGroup. Le sorgenti hanno rolloff lineare e distanze predefinite di 3 e 20 unità. Se tutte le sorgenti sono occupate, il manager segnala che il pool è pieno.
+
+`PlayerAudioManager` e `BossAudioManager` gestiscono sorgenti locali e sequenze audio temporizzate, tra cui fade-in/fade-out del suono del dash e del consolidamento. `MusicaLivello` applica un fade-in alla musica all'avvio della scena.
+
+## 10. UI, tutorial e gestione scena
+
+- `SistemaManager`: singleton persistente per pausa, ripresa, riavvio scena e uscita; la pausa imposta `Time.timeScale = 0`.
+- `SessionDataManager`: singleton persistente con un `HashSet<string>` di ID tutorial già attivati nella sessione.
+- `TutorialTrigger` e `TutorialWindowManager`: trigger con ID univoco, finestra testuale, effetto typewriter e pausa del tempo; Enter o Space chiudono la finestra.
+- `EnemyCardManager`: pannello UI che presenta nome e descrizione di un nemico, con animazione di entrata/uscita.
+- `OstacoliTrasparenti` (file `ObstacleCamera.cs`): usa BoxCast e SphereCast dalla telecamera verso Aster per trasformare in `ShadowsOnly` i MeshRenderer degli ostacoli che nascondono il personaggio.
+- `TabulaRasaManager`: script presente nel pacchetto per una sequenza finale con input tenuto premuto, white-out e testo terminale. La sua effettiva integrazione nella demo non è verificabile senza la scena e i riferimenti Inspector.
+
+## 11. Pooling: cosa è verificato e cosa no
+
+Nel codice analizzato sono verificati due pool espliciti:
+- pool di piastrelle gestito da `GeneratorePavimento`;
+- pool di AudioSource 3D gestito da `AudioManagerGlobale`.
+
+Non è invece visibile un pool di nemici nei metodi di spawn inclusi: `BugSpawner` e `GestoreArenaOndate` utilizzano `Instantiate`. Poiché la morte passa attraverso un `UnityEvent` configurabile nel prefab, è possibile che il ritorno al pool o la distruzione siano configurati esternamente. Per stabilirlo servono i prefab o la configurazione dell'Inspector.
+
+## 12. Aspetti da verificare con scene e prefab
+
+Il pacchetto contiene script e file `.meta`, ma non le scene, i prefab o gli Animator Controller. Restano quindi da verificare:
+- collegamenti effettivi dell'`eventoFineMorte` nei prefab di Aster e dei nemici;
+- metodi collegati come Animation Event (per esempio attivazione/disattivazione collider, scansione, sparo);
+- quale generatore del pavimento è effettivamente assegnato nelle scene: `GeneratorePavimento` o `TestGeneratorePavimento`;
+- valori realmente assegnati nell'Inspector, che possono differire dai default nello script;
+- eventuali componenti esterni al pacchetto che gestiscano ulteriori punti vita o pooling dei nemici.
 
 ---
 
-*Questa vista è una sintesi funzionale basata sulla documentazione del progetto e sulle informazioni di implementazione fornite dall'autore; non sostituisce un'analisi del sorgente gameplay.*
+*Analisi basata sul contenuto del pacchetto Scripts.zip fornito dall'autore. I dettagli dipendenti da scene, prefab, Animator Controller o configurazioni Inspector sono indicati come non verificati.*
