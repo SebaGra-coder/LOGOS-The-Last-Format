@@ -110,6 +110,10 @@ La de-allocazione dinamica agisce sulle singole piattaforme: queste si disattiva
 
 La demo termina con la sequenza **Tabula Rasa**, gestita da `TabulaRasaManager`: l'input mantenuto attiva la sequenza conclusiva, seguita dal white-out e dalla comparsa del terminale testuale.
 
+## Approfondimento tecnico
+
+Per i diagrammi delle sequenze operative di combattimento, Vettore, morte nemici, piattaforme, arene, respawn e Tabula Rasa, consulta [Flussi di gameplay](GAMEPLAY_FLOWS.md).
+
 ## Elementi non completati
 
 Il sistema completo di progressione previsto dal GDD non è stato implementato. UI/HUD, menu e alcuni shader/VFX sono parziali. Il menu disponibile è minimale e consente di mettere in pausa, iniziare o uscire.
