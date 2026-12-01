@@ -33,7 +33,7 @@ Per maggiori dettagli, consulta [Pipeline audio e sound design](AUDIO_PIPELINE.m
 ## Supporto allo sviluppo
 
 - Notion: pianificazione e organizzazione del lavoro.
-- Gemini: supporto per parti della base del codice e del workflow.
+- Gemini: supporto per parti della base del codice e del workflow e per la pianificazione delle concept art e delle palette cromatiche dei livelli.
 
 ## Nota sui diritti
 
