@@ -51,3 +51,7 @@ Il progetto include un Audio Manager e un mixer principale. Il volume dei nemici
 - Sono presenti bug non bloccanti.
 - Non sono state effettuate ottimizzazioni specifiche delle prestazioni.
 - Il codice sorgente gameplay non è distribuito in questa repository.
+
+## Approfondimento
+
+Per una vista funzionale d'insieme dei sistemi di gioco e delle relazioni tra di essi, consulta [Architettura dei sistemi di gioco](SYSTEM_ARCHITECTURE.md). Il diagramma è concettuale e non rappresenta una mappa verificata delle classi o delle chiamate tra script.
