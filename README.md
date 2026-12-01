@@ -105,7 +105,9 @@ Le seguenti schermate mostrano tre momenti della demo, nell'ordine: distruzione 
 
 ## Art direction e asset
 
-Il gioco adotta uno stile low-poly / poly-art, con architetture geometriche, piattaforme modulari e contrasti cromatici. Gli asset 3D presenti nella demo sono stati modellati dall'autore. Aster parte da una base stilizzata del corpo umano, successivamente modificata e adattata. Le animazioni sono state integrate utilizzando risorse Mixamo e animazioni disponibili in Unity.
+Il gioco adotta uno stile low-poly / poly-art, con architetture geometriche, piattaforme modulari e contrasti cromatici. **Blender** è stato utilizzato per modellare manualmente i nemici (ad eccezione delle mesh base di Aster e Critical Failure), gli asset ambientali e gli altri oggetti presenti nel gioco. Le mesh base di Aster e Critical Failure sono state reperite online e successivamente adattate, intervenendo su corpo, testa e vestiario.
+
+I materiali sono stati creati manualmente e non sono state utilizzate texture per i modelli descritti. Il rigging è stato realizzato tramite **Mixamo**, tranne quello di Memory Leak, eseguito manualmente. Per i dettagli consulta la [pipeline di modellazione e asset 3D](docs/ART_PIPELINE.md).
 
 I livelli sono stati costruiti manualmente combinando asset 3D, prefab e strumenti Tilemap.
 
@@ -115,7 +117,7 @@ Il sound design è stato curato individualmente, combinando risorse audio estern
 
 ## Tecnologie
 
-Unity 6 · C# · Unity Input System · AI Navigation / NavMesh · Coroutine · Object Pooling · Prefab · Tilemap · Shader · Particle System · Mixamo · Inno Setup.
+Unity 6 · C# · Blender · Mixamo · Unity Input System · AI Navigation / NavMesh · Coroutine · Object Pooling · Prefab · Tilemap · Shader · Particle System · Inno Setup.
 
 ## Stato e limitazioni
 
@@ -130,6 +132,7 @@ Il sistema completo di progressione e potenziamento previsto dal Game Design Doc
 - [Mappa del codice C#](docs/CODEBASE_MAP.md)
 - [Scene, prefab e configurazioni Unity](docs/SCENES_AND_PREFABS.md)
 - [Processo di sviluppo](docs/DEVELOPMENT.md)
+- [Pipeline di modellazione e asset 3D](docs/ART_PIPELINE.md)
 - [Stato del progetto](docs/PROJECT_STATUS.md)
 - [Crediti e risorse](docs/CREDITS.md)
 - [Ambito della repository](docs/REPOSITORY_SCOPE.md)
@@ -138,7 +141,7 @@ Il sistema completo di progressione e potenziamento previsto dal Game Design Doc
 
 **Sebastiano Gravili – MONAD STUDIO**
 
-Game design, programmazione, modellazione degli asset 3D, level design, integrazione delle animazioni e sound design.
+Game design, programmazione, modellazione e adattamento degli asset 3D, level design, integrazione delle animazioni e sound design.
 
 ---
 
