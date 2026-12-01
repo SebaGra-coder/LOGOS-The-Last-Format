@@ -26,7 +26,7 @@ Per maggiori dettagli, consulta [Pipeline di modellazione, rigging e animazione 
 
 - **Effetti sonori:** composti combinando registrazioni originali di oggetti e situazioni reali con suoni scaricati da una piattaforma di raccolte audio presentate come liberamente utilizzabili.
 - **Adobe Audition:** utilizzato per montare e sovrapporre le diverse sorgenti, creando effetti specifici per personaggi, nemici e azioni di gioco.
-- **Musica ed effetti ambientali:** generati con il supporto di strumenti di intelligenza artificiale. Il servizio specifico non è indicato.
+- **Musica ed effetti ambientali:** generati con il supporto di **Gemini**.
 - **Licenze audio:** la piattaforma di provenienza dei suoni esterni e i termini delle singole risorse non sono ancora identificati in questa documentazione.
 
 Per esempi di sound design composito e dettagli, consulta [Pipeline audio e sound design](AUDIO_PIPELINE.md).
@@ -34,7 +34,7 @@ Per esempi di sound design composito e dettagli, consulta [Pipeline audio e soun
 ## Supporto allo sviluppo
 
 - Notion: pianificazione e organizzazione del lavoro.
-- Gemini: supporto per parti della base del codice e del workflow e per la pianificazione delle concept art e delle palette cromatiche dei livelli.
+- Gemini: supporto per parti della base del codice e del workflow, pianificazione delle concept art e delle palette cromatiche dei livelli e generazione di musica ed effetti ambientali.
 
 ## Nota sui diritti
 
