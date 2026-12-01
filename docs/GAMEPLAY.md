@@ -34,7 +34,7 @@ Aster è il protagonista controllato dal giocatore.
   <img src="images/Aster.png" alt="Aster, protagonista di LOGOS – The Last Format" width="380">
 </p>
 
-I sistemi implementati comprendono movimento, gestione della vita e dei danni, stati cromatici, combattimento e combo.
+I sistemi implementati comprendono movimento, gestione dell'energia, stato glitch, contatore delle cadute, combattimento e combo. Aster non utilizza un sistema tradizionale di punti vita.
 
 Lo **Stylus** è l'arma da combattimento ravvicinato. Il sistema supporta attacchi concatenati e gestione dei danni.
 
@@ -105,6 +105,10 @@ La de-allocazione dinamica agisce sulle singole piattaforme: queste si disattiva
 ## Fallimento e respawn
 
 È presente il respawn quando Aster cade fuori dal mondo e in seguito al Game Over. Non sono presenti checkpoint intermedi.
+
+## Conclusione – Tabula Rasa
+
+La demo termina con la sequenza **Tabula Rasa**, gestita da `TabulaRasaManager`: l'input mantenuto attiva la sequenza conclusiva, seguita dal white-out e dalla comparsa del terminale testuale.
 
 ## Elementi non completati
 
