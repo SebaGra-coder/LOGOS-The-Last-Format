@@ -62,8 +62,7 @@ La mappa segue i nomi effettivi dei file nel pacchetto. Le descrizioni sono rica
 | File | Responsabilità individuata |
 |---|---|
 | `TestGeneratorePavimento.cs` | Variante `ExecuteAlways` del generatore, con generazione Editor, configurazione bordi/centro e logica runtime di pool |
-| `TestMemoryAttacco.cs` | Generazione ripetuta di ondate di Memory Leak attorno al Player per test |
-| `TestMemoryAttacco.cs` | Script di test, non prova dell'utilizzo dello stesso sistema nelle scene della demo |
+| `TestMemoryAttacco.cs` | Generazione ripetuta di ondate di Memory Leak attorno al Player per test; non prova dell'utilizzo dello stesso sistema nelle scene della demo |
 
 ## Relazioni chiave
 
