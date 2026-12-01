@@ -134,6 +134,7 @@ Il sistema completo di progressione e potenziamento previsto dal Game Design Doc
 - [Processo di sviluppo](docs/DEVELOPMENT.md)
 - [Pipeline di modellazione e asset 3D](docs/ART_PIPELINE.md)
 - [Pipeline audio e sound design](docs/AUDIO_PIPELINE.md)
+- [Pipeline audio e sound design](docs/AUDIO_PIPELINE.md)
 - [Level design e costruzione degli ambienti](docs/LEVEL_DESIGN.md)
 - [Stato del progetto](docs/PROJECT_STATUS.md)
 - [Crediti e risorse](docs/CREDITS.md)
