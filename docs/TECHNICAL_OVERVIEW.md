@@ -16,26 +16,27 @@ La configurazione dei pacchetti è consultabile in [Packages/manifest.json](../P
 
 Per approfondire la documentazione è stato analizzato il pacchetto privato `Scripts.zip`, che contiene 36 file C# della cartella `Assets/Scripts`. Il pacchetto non viene distribuito nella repository pubblica.
 
-L'analisi ha permesso di documentare classi, responsabilità e flussi tra sistemi. Le configurazioni dei prefab, delle scene, degli Animator Controller e degli Inspector non erano incluse: i comportamenti che dipendono da esse sono indicati come da verificare.
+L'analisi è stata integrata con le conferme dell'autore sui collegamenti di scena e sulle Animation Events. I prefab, le scene e gli Animator Controller non sono inclusi nell'archivio: i comportamenti che dipendono da componenti aggiunti nell'Inspector restano descritti nei limiti di quanto confermato.
 
 - [Architettura dei sistemi di gioco](SYSTEM_ARCHITECTURE.md): flussi e dettagli tecnici dei sistemi principali.
 - [Mappa del codice C#](CODEBASE_MAP.md): inventario dei 36 file analizzati e delle relazioni principali.
 
-## Sistemi verificati nel codice
+## Sistemi verificati
 
 ### Player e combattimento
 
 - `PlayerMovement` usa il nuovo Unity Input System e un `Rigidbody` per il movimento relativo alla telecamera.
-- `PlayerStateManager` gestisce energia, stato glitch, cadute e Game Over; nel pacchetto analizzato non è presente un sistema generico di HP del giocatore.
+- `PlayerStateManager` gestisce energia, stato glitch, cadute e Game Over. Aster non usa un sistema tradizionale di HP: la sopravvivenza si basa su queste meccaniche.
 - `Stylus` implementa una combo a tre attacchi, input buffer e hitbox che applica danno attraverso `IDamageable`.
 - `Vettore` realizza il dash offensivo e consuma energia; `HitBoxVettore` evita di colpire più volte lo stesso nemico nello stesso dash.
+- Le Animation Events sincronizzano l'attivazione delle hitbox e specifici momenti di attacco con le animazioni.
 
 ### Nemici e arene
 
 - `NemicoBase` centralizza danno, integrità, feedback visivo, attivazione a distanza e morte.
 - `LogicErrorAI`, `MemoryLeakAI`, `RuntimeAI` e `CriticalAI` implementano comportamenti distinti.
 - `BugSpawner` e `GestoreArenaOndate` creano i nemici con `Instantiate`.
-- Il comportamento finale alla morte viene delegato a un `UnityEvent` configurato sul componente `Deallocazione`; senza i prefab non è possibile stabilire se l'evento distrugga, disattivi o restituisca l'oggetto a un eventuale pool.
+- Alla morte viene eseguito l'effetto di de-allocazione visiva; il relativo `UnityEvent` finale è configurato per chiamare `Destroy(gameObject)`. I nemici non vengono restituiti a un pool.
 
 ### Pooling e ambiente
 
@@ -43,21 +44,30 @@ Nel pacchetto sono verificati due pool espliciti:
 - pool di piastrelle tramite `Stack<GameObject>` in `GeneratorePavimento`;
 - pool di `AudioSource` 3D in `AudioManagerGlobale`.
 
-Non è stato individuato un pool di nemici nei metodi di spawn inclusi. La de-allocazione del pavimento opera sulle singole piastrelle, che attraversano gli stati `Stabile`, `Instabile` e `Deallocato`, per poi ricomparire e risalire.
+`TestGeneratorePavimento` è una variante di test. `GeneratorePavimento` è utilizzato anche in una scena di test che configura una zona centrale senza de-allocazione e una zona esterna con de-allocazione delle piastrelle. La disposizione è una configurazione di test, non una generazione procedurale dei livelli della demo.
 
-### Audio e servizi
+### Animazioni ed eventi
 
-- `AudioManagerGlobale` crea un pool di sorgenti audio spaziali e gestisce routing e pitch.
-- `PlayerAudioManager` e `BossAudioManager` controllano sorgenti locali e sequenze con fade.
-- `SistemaManager` e `SessionDataManager` sono singleton persistenti.
-- Il sistema di transizione CRT gestisce boot, respawn e uscita dalla scena.
+Le Animation Events collegano i frame dell'animazione all'attivazione dei comportamenti:
+- `LogicErrorAI.Scansion()` durante l'animazione di attacco di Logic Error;
+- attivazione e disattivazione del collider della bocca di Memory Leak durante il morso;
+- `RuntimeAI.SparaDallaMano()` durante l'attacco di Runtime Exception;
+- `PlayerMovement.AttivaCollider()` e `PlayerMovement.DisattivaCollider()` per la hitbox dello Stylus durante l'attacco di Aster.
+
+### Finale
+
+`TabulaRasaManager` è integrato nella conclusione del gioco. La sequenza finale comprende l'input mantenuto, il white-out e la comparsa del terminale testuale.
+
+## Incongruenza nota nelle schede dei nemici
+
+L'autore ha confermato un errore presente nella programmazione originale: le descrizioni/nominazioni associate a `LogicErrorAI` e `RuntimeAI` nelle schede informative risultano scambiate. La documentazione conserva i nomi delle classi e i comportamenti effettivi, segnalando l'incongruenza invece di correggere retroattivamente il contenuto della demo.
 
 ## Limiti tecnici noti
 
 - Il sistema completo di progressione non è stato implementato.
 - UI/HUD e menu sono parziali.
-- Sono presenti bug non bloccanti.
+- Sono presenti bug non bloccanti, tra cui l'incongruenza delle schede di Logic Error e Runtime Exception.
 - Non sono state effettuate ottimizzazioni specifiche delle prestazioni.
 - Il codice gameplay non è distribuito nella repository pubblica.
-- I collegamenti dei `UnityEvent`, gli Animation Event e i valori effettivi nei prefab/Inspector non sono verificabili dal solo pacchetto Scripts.
+- I valori effettivi dei componenti possono dipendere dalla configurazione dei prefab e dell'Inspector.
 
