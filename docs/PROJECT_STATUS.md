@@ -22,14 +22,14 @@ Questa pagina riassume lo stato raggiunto da **LOGOS – The Last Format** nella
 
 | Area | Stato raggiunto |
 |---|---|
-| UI e HUD | Implementazione parziale. |
-| Menu | Versione minimale: consente di iniziare, mettere in pausa o uscire. |
+| UI e HUD | Elementi implementati con Unity UI; rifinitura e completezza parziali. Menu, finestre tutorial, schede informative dei nemici e altri elementi sono presenti. |
+| Menu | Versione minimale, realizzata con Unity UI: consente di iniziare, mettere in pausa o uscire. |
 | Shader e VFX | Alcuni elementi sono parziali. |
 
 ## Elementi non implementati
 
 - **Sistema completo di progressione e potenziamento:** previsto dal Game Design Document, ma non realizzato nella demo.
-- **Completamento delle funzionalità UI e di presentazione:** HUD, menu e alcuni shader/VFX non hanno raggiunto una versione completa.
+- **Rifinitura dell'interfaccia:** la UI è stata realizzata nella fase finale del progetto, dando priorità alla funzionalità degli elementi rispetto alla rifinitura visiva e alla coerenza complessiva.
 
 ## Limitazioni note
 
