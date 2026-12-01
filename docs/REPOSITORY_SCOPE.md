@@ -14,11 +14,12 @@ I materiali visivi hanno provenienze differenti: i render mostrano i modelli dei
 ## Cosa non è incluso
 
 - Codice sorgente completo dei sistemi gameplay.
+- Scene Unity, prefab, Animator Controller e asset di animazione analizzati privatamente per approfondire la documentazione.
 - Asset 3D e audio originali del gioco.
 - Build eseguibile Windows.
 - Filmato gameplay, che viene mantenuto privato.
 
-La struttura Unity attualmente presente contiene file di configurazione, una scena di esempio e materiale tutorial del template URP; **non rappresenta il progetto di gioco completo né dimostra da sola l'implementazione dei sistemi descritti nella documentazione**.
+La struttura Unity attualmente presente nella repository contiene file di configurazione, una scena di esempio e materiale tutorial del template URP; **non rappresenta il progetto di gioco completo né dimostra da sola l'implementazione dei sistemi descritti nella documentazione**. Scene, prefab e controller esaminati per la documentazione provengono da un archivio separato e non sono pubblicati in questa repository.
 
 ## Stato
 
