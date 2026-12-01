@@ -19,7 +19,7 @@ La mappa segue i nomi effettivi dei file nel pacchetto. Le descrizioni sono rica
 | `Vettore.cs` | Dash offensivo, consumo energia, swap di modello e collider |
 | `HitBoxVettore.cs` | Rilevamento dei nemici colpiti dal dash e deduplicazione per singolo dash |
 | `FlussoCromaticoManager.cs` | Stati cromatici e controllo dell'emissione del materiale |
-| `Deallocazione.cs` | Effetto di morte/de-allocazione visiva di un'entità; al termine l'UnityEvent richiama `Destroy(gameObject)` per i nemici |
+| `Deallocazione.cs` | Effetto di morte/de-allocazione visiva di un'entità e invocazione dell'UnityEvent; il callback dei prefab nemici allegati è `SetActive(false)` |
 | `FloorDeallocation.cs` | Ciclo di vibrazione, caduta, disattivazione, riapparizione e risalita di una singola piastrella |
 | `GeneratorePavimento.cs` | Generazione della griglia e pool di piastrelle tramite Stack; usato anche in una scena di test per verificare zone con e senza de-allocazione |
 | `GestoreArenaOndate.cs` | Barriere, generazione configurata delle ondate, controllo dei nemici attivi e cambio scena |
@@ -77,7 +77,7 @@ La mappa segue i nomi effettivi dei file nel pacchetto. Le descrizioni sono rica
 
 ## Limiti della mappa
 
-Questa mappa non include componenti configurati soltanto nell'Inspector, Prefab, scene, Animator Controller o asset esterni. Le classi C# sono state analizzate in isolamento dal loro wiring effettivo nella scena Unity.
+Questa mappa è stata integrata con il controllo di scene, prefab e Animator Controller. Per i dettagli sui collegamenti serializzati, le ondate e i valori effettivi Inspector, consulta [Scene, prefab e configurazioni Unity](SCENES_AND_PREFABS.md). Le scene, i prefab e gli asset non inclusi nei due archivi restano fuori dall'analisi.
 
 ## Animation Events confermati dall'autore
 
@@ -88,7 +88,7 @@ Questa mappa non include componenti configurati soltanto nell'Inspector, Prefab,
 
 ## Comportamento di morte confermato
 
-Il nemico esegue l'animazione di de-allocazione e, al termine, l'evento UnityEvent richiama `Destroy(gameObject)`. Non è previsto il ritorno del nemico a un pool.
+Il nemico esegue l'effetto di de-allocazione e al termine viene invocato l'UnityEvent. Nei prefab allegati il callback serializzato è `SetActive(false)` sul GameObject del nemico. L'autore ricorda invece `Destroy(gameObject)`: la differenza tra la configurazione dei prefab forniti e la build ricordata dall'autore resta da verificare. Nei metodi di spawn inclusi non è comunque presente un pool di nemici.
 
 ## Incongruenza nota nelle schede
 
