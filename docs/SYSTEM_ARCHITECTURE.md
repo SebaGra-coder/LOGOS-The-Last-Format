@@ -228,7 +228,7 @@ Anche questo gestore crea i nemici tramite `Instantiate`.
 
 ### Generatore e pool
 
-`GeneratorePavimento` è un singleton che genera una griglia e riutilizza le piastrelle tramite uno `Stack<GameObject>`. Il pool viene inizializzato con **300** prefab di piastrella (valore predefinito dell'Inspector). La griglia runtime usa `initFloorSize = 30`, da cui derivano **15 × 15** posizioni potenziali. Il sistema evita di generare una piastrella se rileva già un collider sul layer `Piastrella`.
+`GeneratorePavimento` è un singleton che genera una griglia e riutilizza le piastrelle tramite uno `Stack<GameObject>`. Il pool viene inizializzato con **300** prefab di piastrella (default dello script, confermato anche nella scena SampleScene). Il campo `initFloorSize` ha default **30**, da cui derivano **15 × 15** posizioni potenziali; nella scena `SampleScene.unity` il valore è sovrascritto a **40**, quindi la griglia di prova runtime è **20 × 20**. Il sistema evita di generare una piastrella se rileva già un collider sul layer `Piastrella`.
 
 Il generatore si iscrive a `SceneManager.sceneLoaded` e rigenera il pavimento al caricamento delle scene. Quando una piastrella viene restituita tramite `RitornaPiastrella`, viene spostata a Y = **60**, disattivata e reinserita nello stack. Nel pacchetto non compare un richiamo a questo metodo da `FloorDeallocation`: non è quindi verificabile che le piastrelle che completano il ciclo di de-allocazione vengano rimesse nel pool.
 
@@ -256,7 +256,7 @@ Il comportamento è quindi una de-allocazione e riallocazione di singole piattaf
 
 ## 9. Audio e servizi globali
 
-`AudioManagerGlobale` è un singleton con un pool predefinito di **15 AudioSource 3D**. Le sorgenti sono riutilizzate quando non stanno riproducendo audio; supportano pitch casuale e routing verso un AudioMixerGroup. Le sorgenti hanno rolloff lineare e distanze predefinite di 3 e 20 unità. Se tutte le sorgenti sono occupate, il manager segnala che il pool è pieno.
+`AudioManagerGlobale` è un singleton con un pool di `AudioSource` 3D. Il default dello script è **15** sorgenti, ma i valori effettivi sono sovrascritti nelle scene: **35** in Livello 1, **35** in Livello 2, **40** in Livello 3, **15** in Arena Finale e **15** nella scena PlayTesting. Le sorgenti sono riutilizzate quando non stanno riproducendo audio; supportano pitch casuale e routing verso un AudioMixerGroup. Le sorgenti hanno rolloff lineare e distanze predefinite di 3 e 20 unità. Se tutte le sorgenti sono occupate, il manager segnala che il pool è pieno.
 
 `PlayerAudioManager` e `BossAudioManager` gestiscono sorgenti locali e sequenze audio temporizzate, tra cui fade-in/fade-out del suono del dash e del consolidamento. `MusicaLivello` applica un fade-in alla musica all'avvio della scena.
 
