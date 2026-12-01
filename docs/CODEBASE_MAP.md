@@ -19,9 +19,9 @@ La mappa segue i nomi effettivi dei file nel pacchetto. Le descrizioni sono rica
 | `Vettore.cs` | Dash offensivo, consumo energia, swap di modello e collider |
 | `HitBoxVettore.cs` | Rilevamento dei nemici colpiti dal dash e deduplicazione per singolo dash |
 | `FlussoCromaticoManager.cs` | Stati cromatici e controllo dell'emissione del materiale |
-| `Deallocazione.cs` | Effetto di morte/de-allocazione visiva di un'entità e invocazione UnityEvent finale |
+| `Deallocazione.cs` | Effetto di morte/de-allocazione visiva di un'entità; al termine l'UnityEvent richiama `Destroy(gameObject)` per i nemici |
 | `FloorDeallocation.cs` | Ciclo di vibrazione, caduta, disattivazione, riapparizione e risalita di una singola piastrella |
-| `GeneratorePavimento.cs` | Generazione della griglia e pool di piastrelle tramite Stack |
+| `GeneratorePavimento.cs` | Generazione della griglia e pool di piastrelle tramite Stack; usato anche in una scena di test per verificare zone con e senza de-allocazione |
 | `GestoreArenaOndate.cs` | Barriere, generazione configurata delle ondate, controllo dei nemici attivi e cambio scena |
 | `ObstacleCamera.cs` | Classe `OstacoliTrasparenti`: BoxCast/SphereCast per nascondere gli ostacoli che coprono Aster |
 | `TransizioneGlitchAster.cs` | Boot CRT, respawn glitch e transizione di uscita dal livello |
@@ -30,7 +30,7 @@ La mappa segue i nomi effettivi dei file nel pacchetto. Le descrizioni sono rica
 | `EnemyCardManager.cs` | Visualizzazione temporizzata della scheda informativa di un nemico |
 | `TutorialTrigger.cs` | Trigger che presenta un tutorial e registra il relativo ID di sessione |
 | `TutorialWindowManager.cs` | Finestra tutorial, pausa, testo typewriter e chiusura tramite tastiera |
-| `TabulaRasaManager.cs` | Sequenza finale con caricamento input, white-out e terminale testuale; integrazione in scena non verificata |
+| `TabulaRasaManager.cs` | Sequenza conclusiva della demo: input mantenuto, white-out e comparsa del terminale testuale |
 | `Void.cs` | Mantiene un oggetto allineato al Player su X/Z con quota Y fissa |
 | `BoccaMemory.cs` | Trigger della bocca di Memory Leak con intervallo di 0,3 s prima di poter riattivare il glitch |
 
@@ -61,7 +61,7 @@ La mappa segue i nomi effettivi dei file nel pacchetto. Le descrizioni sono rica
 
 | File | Responsabilità individuata |
 |---|---|
-| `TestGeneratorePavimento.cs` | Variante `ExecuteAlways` del generatore, con generazione Editor, configurazione bordi/centro e logica runtime di pool |
+| `TestGeneratorePavimento.cs` | Variante di test del generatore di pavimento, con funzionalità di generazione e verifica in Editor |
 | `TestMemoryAttacco.cs` | Generazione ripetuta di ondate di Memory Leak attorno al Player per test; non prova dell'utilizzo dello stesso sistema nelle scene della demo |
 
 ## Relazioni chiave
@@ -78,3 +78,18 @@ La mappa segue i nomi effettivi dei file nel pacchetto. Le descrizioni sono rica
 ## Limiti della mappa
 
 Questa mappa non include componenti configurati soltanto nell'Inspector, Prefab, scene, Animator Controller o asset esterni. Le classi C# sono state analizzate in isolamento dal loro wiring effettivo nella scena Unity.
+
+## Animation Events confermati dall'autore
+
+- `LogicErrorAI.Scansion()`: richiamato durante l'attacco di Logic Error.
+- Metodi di attivazione/disattivazione del collider di Memory Leak: richiamati nell'animazione del morso.
+- `RuntimeAI.SparaDallaMano()`: richiamato durante l'attacco di Runtime Exception.
+- `PlayerMovement.AttivaCollider()` e `PlayerMovement.DisattivaCollider()`: gestiscono la finestra attiva della hitbox dello Stylus nell'attacco di Aster.
+
+## Comportamento di morte confermato
+
+Il nemico esegue l'animazione di de-allocazione e, al termine, l'evento UnityEvent richiama `Destroy(gameObject)`. Non è previsto il ritorno del nemico a un pool.
+
+## Incongruenza nota nelle schede
+
+Le schede informative di Logic Error e Runtime Exception risultano scambiate nella programmazione originale. La discrepanza è stata confermata dall'autore e viene registrata come bug noto della demo.
