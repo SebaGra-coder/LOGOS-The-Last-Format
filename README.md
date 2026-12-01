@@ -91,10 +91,10 @@ Le seguenti schermate mostrano tre momenti della demo, nell'ordine: distruzione 
 - Movimento del protagonista tramite Unity Input System.
 - Combattimento ravvicinato con Stylus e sistema di combo.
 - **Vettore di Collisione:** dash offensivo che attraversa e danneggia i nemici.
-- Gestione della vita, dei danni e degli stati cromatici di Aster.
+- Gestione dell'energia, dello stato glitch, delle cadute e del Game Over di Aster.
 - AI dei nemici basata su NavMesh.
 - Spawn randomico dei nemici tramite punti, quantità e raggi configurabili.
-- Object Pooling.
+- Object Pooling per piastrelle e sorgenti audio.
 - Lock-in arenas e gestione delle ondate.
 - Boss fight contro Critical Failure.
 - Gestione della telecamera.
@@ -124,6 +124,7 @@ Il sistema completo di progressione e potenziamento previsto dal Game Design Doc
 - [Gameplay e sistemi](docs/GAMEPLAY.md)
 - [Panoramica tecnica](docs/TECHNICAL_OVERVIEW.md)
 - [Architettura dei sistemi di gioco](docs/SYSTEM_ARCHITECTURE.md)
+- [Mappa del codice C#](docs/CODEBASE_MAP.md)
 - [Processo di sviluppo](docs/DEVELOPMENT.md)
 - [Crediti e risorse](docs/CREDITS.md)
 - [Ambito della repository](docs/REPOSITORY_SCOPE.md)
