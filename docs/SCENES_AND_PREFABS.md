@@ -74,6 +74,21 @@ Questi valori sono conteggi delle istanze serializzate nei rispettivi file `.uni
 
 I livelli includono inoltre prefab di muri, pilastri, archi, elementi decorativi e punti di spawn. Le scene fanno riferimento ai prefab di spawn dedicati a Memory Leak, Logic Error e Runtime Exception.
 
+
+### Dimensione del pool audio per scena
+
+Il componente `AudioManagerGlobale` ha un default di **15** sorgenti nel codice. Nei file scena i valori serializzati sono:
+
+| Scena | `dimensionePool` |
+|---|---:|
+| Livello 1 | 35 |
+| Livello 2 | 35 |
+| Livello 3 | 40 |
+| Arena finale | 15 |
+| PlayTesting | 15 |
+
+Questi sono valori Inspector salvati nelle scene, non il default C#.
+
 ## 3. Scene di prova e generatori del pavimento
 
 L'archivio contiene due scene distinte con i due generatori:
