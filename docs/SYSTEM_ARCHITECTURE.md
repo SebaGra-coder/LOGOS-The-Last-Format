@@ -250,7 +250,7 @@ Il comportamento è quindi una de-allocazione e riallocazione di singole piattaf
 
 `Deallocazione` è distinta da `FloorDeallocation`: la prima gestisce la scomparsa visiva di un personaggio/entità. Congela l'Animator, alterna i renderer e applica un tremolio locale per la durata configurata (default **1,2 s**), poi invoca un `UnityEvent` chiamato `eventoFineMorte`.
 
-`NemicoBase.Morte()` avvia questo effetto. Il callback finale è definito dal `UnityEvent` configurato nel prefab. Nei quattro prefab nemici contenuti nell'archivio Unity allegato, il callback serializzato è `GameObject.SetActive(false)` sul GameObject del nemico. L'autore ricorda invece una configurazione con `Destroy(gameObject)`. Poiché il codice C# non impone una delle due callback e gli archivi possono rappresentare versioni differenti, la discrepanza resta da verificare sulla build finale.
+`NemicoBase.Morte()` avvia questo effetto. Nella build finale confermata dall'autore, al termine dell'animazione il `UnityEvent` richiama `Destroy(gameObject)`: il GameObject del nemico viene eliminato definitivamente. Nei prefab contenuti nell'archivio Unity analizzato è invece serializzato `GameObject.SetActive(false)`. Questa differenza indica che la configurazione dei prefab forniti non coincide con quella effettivamente utilizzata nella build finale; per descrivere il comportamento del gioco prevale la conferma dell'autore.
 
 `TransizioneGlitchAster` gestisce boot, respawn e uscita dal livello con una schermata CRT creata dinamicamente. Per il respawn blocca i comandi, rende invisibile Aster, imposta il Rigidbody in modalità kinematic, teletrasporta il Player sulla posizione sicura, esegue lo sfarfallio e ripristina la fisica.
 
@@ -278,7 +278,7 @@ Nel codice analizzato sono verificati due meccanismi espliciti basati su pool:
 
 Per le piastrelle, il codice analizzato non mostra un collegamento tra il completamento del ciclo `FloorDeallocation` e il metodo `RitornaPiastrella`: il riutilizzo delle piastrelle de-allocate non è quindi dimostrato dal solo pacchetto.
 
-Non è presente un pool di nemici nei metodi di spawn inclusi: `BugSpawner` e `GestoreArenaOndate` utilizzano `Instantiate`. Il comportamento al termine dell'effetto di morte dipende dal `UnityEvent` `eventoFineMorte` configurato nel prefab. Nei prefab dell'archivio Unity allegato il callback serializzato è `SetActive(false)`; l'autore ricorda invece una configurazione con `Destroy(gameObject)`. La discrepanza resta da verificare sulla build finale e non deve essere confusa con un sistema di Object Pooling: nei metodi di spawn e nei prefab analizzati non è visibile un pool di nemici che riattivi gli oggetti disabilitati.
+Non è presente un pool di nemici nei metodi di spawn inclusi: `BugSpawner` e `GestoreArenaOndate` utilizzano `Instantiate`. Nella build finale, dopo l'effetto di de-allocazione, il `UnityEvent` richiama `Destroy(gameObject)` e il nemico viene eliminato definitivamente. I prefab dell'archivio allegato serializzano invece `SetActive(false)`: la configurazione archiviata differisce quindi da quella della build finale confermata dall'autore. In nessuno dei due casi emerge un sistema di riutilizzo dei nemici tramite pooling.
 
 ## Incongruenza nota nelle schede dei nemici
 
@@ -288,6 +288,6 @@ L'autore conferma che, nella programmazione originale, le etichette e le descriz
 
 Le scene, i prefab, gli Animator Controller e i file di animazione sono analizzati separatamente in [Scene, prefab e configurazioni Unity](SCENES_AND_PREFABS.md). Questo documento distingue i comportamenti ricostruiti dal codice dai valori effettivamente serializzati nei prefab.
 
-Resta da riconciliare sulla build finale il callback di morte dei nemici: i prefab dell'archivio allegato impostano `SetActive(false)`, mentre l'autore ricorda `Destroy(gameObject)`. Il codice C# invoca il `UnityEvent` e lascia questa scelta alla configurazione del prefab.
+La build finale utilizza `Destroy(gameObject)` al termine della de-allocazione dei nemici, come confermato dall'autore. I prefab contenuti nell'archivio analizzato serializzano invece `SetActive(false)` per i nemici: la configurazione dei prefab forniti non coincide quindi con il comportamento effettivo dichiarato per la build finale. Il codice C# invoca il `UnityEvent` e lascia la callback alla configurazione del prefab.
 
 *Analisi basata sui 36 file C# di Scripts.zip e incrociata con scene, prefab, Animator Controller e clip contenuti in Quello-richiesto.zip. I dettagli non presenti negli archivi sono indicati come non verificati.*
