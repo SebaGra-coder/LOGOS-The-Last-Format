@@ -30,10 +30,6 @@ Le tre schermate seguenti documentano, nell'ordine, la distruzione del mondo, la
 
 La demo è progettata per essere giocata esclusivamente con tastiera e mouse su PC Windows. Il supporto al controller non rientra tra le funzionalità previste. La mappatura puntuale dei tasti non viene riportata in assenza di una verifica completa. Consulta [Piattaforma e controlli](INPUT_AND_CONTROLS.md).
 
-## Piattaforma e controlli
-
-La demo è progettata per essere giocata esclusivamente con tastiera e mouse su PC Windows. Il supporto al controller non rientra tra le funzionalità previste. La mappatura puntuale dei tasti non viene riportata in assenza di una verifica completa. Consulta [Piattaforma e controlli](INPUT_AND_CONTROLS.md).
-
 ## Aster e combattimento
 
 Aster è il protagonista controllato dal giocatore.
@@ -132,4 +128,4 @@ Per i diagrammi delle sequenze operative di combattimento, Vettore, morte nemici
 
 ## Elementi non completati
 
-Il sistema completo di progressione previsto dal GDD non è stato implementato. UI/HUD, menu e alcuni shader/VFX sono parziali. Il menu disponibile è minimale e consente di mettere in pausa, iniziare o uscire.
+Il sistema completo di progressione previsto dal GDD non è stato implementato. Per i dettagli sulle risorse e sui potenziamenti previsti nel concept originario, consulta [Concept e obiettivi originari](ORIGINAL_DESIGN.md). UI/HUD, menu e alcuni shader/VFX sono parziali. Il menu disponibile è minimale e consente di mettere in pausa, iniziare o uscire.
