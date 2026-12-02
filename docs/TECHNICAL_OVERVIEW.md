@@ -58,7 +58,18 @@ Le Animation Events collegano i frame dell'animazione all'attivazione dei compor
 
 ### Telecamera
 
-La telecamera isometrica della build utilizza **Cinemachine**, come confermato dall'autore. La presentazione d'esame descrive una configurazione con angoli X: 30° e Y: 30° e sistemi di smorzamento; questi valori appartengono alla descrizione del pitch e non vengono riportati qui come parametri runtime verificati.
+La telecamera delle scene di gioco utilizza **Cinemachine**. Nei file Unity sono presenti un `CinemachineBrain` sulla camera di output e una `CinemachineCamera` con `CinemachinePositionComposer` sul GameObject `VCam`.
+
+La Virtual Camera usa come `TrackingTarget` il Transform radice del prefab Aster; il campo `LookAtTarget` è vuoto. La configurazione serializzata del Position Composer è:
+- distanza camera: **20**;
+- posizione sullo schermo: **X 0, Y 0,08**;
+- dead zone attiva: **0,05 × 0,05**;
+- damping: **X 0,2, Y 0, Z 0,2**;
+- lookahead attivo: **0,2 s**, smoothing **17,4**, asse Y ignorato.
+
+La rotazione della VCam è **X 30°, Y 45°, Z 0°** in Livello 1, Livello 3 e Arena Finale; nel Livello 2 è **X 30°, Y 30°, Z 0°**. La differenza tra scene è quindi intenzionale nella configurazione serializzata e non va appiattita in un unico valore generale.
+
+**Nota sulla riproducibilità:** le scene archiviate contengono componenti del namespace `Unity.Cinemachine`, ma gli attuali `Packages/manifest.json` e `Packages/packages-lock.json` della repository non elencano la dipendenza `com.unity.cinemachine`. La versione esatta del pacchetto non è quindi ricavabile dai file di configurazione pubblicati e deve essere recuperata dal progetto Unity originale prima di una ricostruzione pulita.
 
 ### Piattaforma e input
 
