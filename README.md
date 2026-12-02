@@ -88,7 +88,7 @@ Le seguenti schermate mostrano tre momenti della demo, nell'ordine: distruzione 
 
 ## Piattaforma e controlli
 
-La demo Windows è stata progettata esclusivamente per **tastiera e mouse**; non è previsto il supporto al controller/gamepad. La telecamera isometrica utilizza **Cinemachine**. Per i dettagli consulta [Piattaforma e controlli](docs/INPUT_AND_CONTROLS.md) e [Panoramica tecnica](docs/TECHNICAL_OVERVIEW.md).
+La demo Windows è stata progettata esclusivamente per **tastiera e mouse**; non è previsto il supporto al controller/gamepad. La telecamera isometrica utilizza **Cinemachine**; gli ostacoli che coprono Aster vengono resi temporaneamente `ShadowsOnly` per mantenere il protagonista visibile. Per i dettagli consulta [Piattaforma e controlli](docs/INPUT_AND_CONTROLS.md) e [Panoramica tecnica](docs/TECHNICAL_OVERVIEW.md).
 
 ## Sistemi implementati
 
