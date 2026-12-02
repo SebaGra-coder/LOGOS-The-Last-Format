@@ -27,7 +27,7 @@ L'analisi è stata integrata con le conferme dell'autore sui collegamenti di sce
 
 ### Player e combattimento
 
-- `PlayerMovement` usa il nuovo Unity Input System e un `Rigidbody` per il movimento relativo alla telecamera. La demo è progettata per tastiera e mouse; non è previsto supporto al gamepad. La demo è progettata per tastiera e mouse; non è previsto supporto al gamepad.
+- `PlayerMovement` usa il nuovo Unity Input System e un `Rigidbody` per il movimento relativo alla telecamera. La demo è progettata per tastiera e mouse; non è previsto supporto al gamepad.
 - `PlayerStateManager` gestisce energia, stato glitch, cadute e Game Over. Aster non usa un sistema tradizionale di HP: la sopravvivenza si basa su queste meccaniche.
 - `Stylus` implementa una combo a tre attacchi, input buffer e hitbox che applica danno attraverso `IDamageable`.
 - `Vettore` realizza il dash offensivo e consuma energia; `HitBoxVettore` evita di colpire più volte lo stesso nemico nello stesso dash.
@@ -62,11 +62,6 @@ Il target della demo è Windows PC con utilizzo esclusivo di tastiera e mouse. N
 
 Per il perimetro dei dispositivi supportati consulta [Piattaforma e controlli](INPUT_AND_CONTROLS.md).
 
-## Piattaforma e input
-
-Il target della demo è Windows PC con utilizzo esclusivo di tastiera e mouse. Non è previsto il supporto al controller/gamepad. Il sistema di input è basato su Unity Input System; non viene riportata una mappatura dei singoli tasti perché non è stata ricostruita e verificata in questa documentazione.
-
-Per il perimetro dei dispositivi supportati consulta [Piattaforma e controlli](INPUT_AND_CONTROLS.md).
 
 ## Interfaccia
 
