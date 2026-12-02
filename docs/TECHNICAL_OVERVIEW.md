@@ -56,6 +56,10 @@ Le Animation Events collegano i frame dell'animazione all'attivazione dei compor
 - `RuntimeAI.SparaDallaMano()` durante l'attacco di Runtime Exception;
 - `PlayerMovement.AttivaCollider()` e `PlayerMovement.DisattivaCollider()` per la hitbox dello Stylus durante l'attacco di Aster.
 
+### Telecamera
+
+La telecamera isometrica della build utilizza **Cinemachine**, come confermato dall'autore. La presentazione d'esame descrive una configurazione con angoli X: 30° e Y: 30° e sistemi di smorzamento; questi valori appartengono alla descrizione del pitch e non vengono riportati qui come parametri runtime verificati.
+
 ### Piattaforma e input
 
 Il target della demo è Windows PC con utilizzo esclusivo di tastiera e mouse. Non è previsto il supporto al controller/gamepad. Il sistema di input è basato su Unity Input System; non viene riportata una mappatura dei singoli tasti perché non è stata ricostruita e verificata in questa documentazione.
