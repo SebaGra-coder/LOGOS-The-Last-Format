@@ -259,7 +259,7 @@ La rotazione serializzata della VCam varia in base alla scena:
 
 Il componente `CinemachineBrain` della camera di output serializza inoltre un tempo di default blend di **2 secondi**.
 
-**Dipendenza da ripristinare:** i componenti nelle scene sono salvati con l'identificativo `Unity.Cinemachine`, ma gli attuali `Packages/manifest.json` e `Packages/packages-lock.json` della repository non dichiarano `com.unity.cinemachine`. La versione del pacchetto usata nell'ambiente originale non è presente nei file esaminati. Prima di aprire il progetto con un'installazione pulita di Unity, recuperare dal progetto originale la versione Cinemachine e ripristinare la dipendenza nel manifest.
+**Dipendenza:** l'autore ha confermato la versione `com.unity.cinemachine` **3.1.6**, ora dichiarata in `Packages/manifest.json`. Il `packages-lock.json` attualmente pubblicato non contiene ancora la voce relativa a Cinemachine. Va rigenerato tramite Unity Package Manager, che risolve il grafo delle dipendenze e aggiorna il lock file.
 
 ## 10. Collegamento finale della de-allocazione
 
