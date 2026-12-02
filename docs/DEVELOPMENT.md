@@ -26,6 +26,8 @@ La UI è stata affrontata nella parte finale dello sviluppo; la priorità è sta
 
 La build Windows è stata realizzata con Unity e confezionata tramite Inno Setup.
 
+La visione progettuale iniziale utilizzata per la presentazione accademica è raccolta in [Concept e obiettivi originari](ORIGINAL_DESIGN.md), che distingue gli obiettivi del pitch dalle funzionalità effettivamente presenti nella demo.
+
 ## Test e valutazione
 
 Durante lo sviluppo, la demo è stata fatta provare ad alcuni amici per un numero limitato di test informali di utilizzo. Non si è trattato di una campagna strutturata di QA o playtesting. La versione finale è stata presentata dal vivo durante l'esame: l'autore ha illustrato il progetto con una presentazione PowerPoint e ha giocato personalmente alla demo in tempo reale davanti al professore.
