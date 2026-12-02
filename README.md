@@ -90,10 +90,6 @@ Le seguenti schermate mostrano tre momenti della demo, nell'ordine: distruzione 
 
 La demo Windows è stata progettata esclusivamente per **tastiera e mouse**; non è previsto il supporto al controller/gamepad. Per i dettagli consulta [Piattaforma e controlli](docs/INPUT_AND_CONTROLS.md).
 
-## Piattaforma e controlli
-
-La demo Windows è stata progettata esclusivamente per **tastiera e mouse**; non è previsto il supporto al controller/gamepad. Per i dettagli consulta [Piattaforma e controlli](docs/INPUT_AND_CONTROLS.md).
-
 ## Sistemi implementati
 
 - Movimento del protagonista tramite Unity Input System.
@@ -133,6 +129,10 @@ Gli effetti sonori di personaggi e nemici sono stati costruiti combinando regist
 
 Unity 6 · C# · Blender · Mixamo · Adobe Audition · Unity UI · Unity Particle System · Unity Input System · AI Navigation / NavMesh · Coroutine · Object Pooling · Prefab · Tilemap · Shader · Inno Setup.
 
+## Test e valutazione
+
+La demo è stata fatta provare ad alcuni amici in poche sessioni informali di utilizzo. La versione finale è stata visionata soltanto dal professore in occasione della valutazione universitaria. Non è stata condotta una campagna strutturata di QA o playtesting. Per i dettagli consulta [Test e valutazione della demo](docs/TESTING_AND_FEEDBACK.md).
+
 ## Stato e limitazioni
 
 Il sistema completo di progressione e potenziamento previsto dal Game Design Document non è stato implementato. UI/HUD, menu e alcuni shader/VFX sono parziali. Il menu disponibile è minimale. La demo presenta alcuni bug non bloccanti; non sono state svolte ottimizzazioni specifiche delle prestazioni.
@@ -151,9 +151,9 @@ Il sistema completo di progressione e potenziamento previsto dal Game Design Doc
 - [Effetti visivi, particellari e shader](docs/VFX_AND_SHADERS.md)
 - [Interfaccia e UI](docs/UI_AND_UX.md)
 - [Piattaforma e controlli](docs/INPUT_AND_CONTROLS.md)
-- [Piattaforma e controlli](docs/INPUT_AND_CONTROLS.md)
 - [Level design e costruzione degli ambienti](docs/LEVEL_DESIGN.md)
 - [Stato del progetto](docs/PROJECT_STATUS.md)
+- [Test e valutazione della demo](docs/TESTING_AND_FEEDBACK.md)
 - [Crediti e risorse](docs/CREDITS.md)
 - [Ambito della repository](docs/REPOSITORY_SCOPE.md)
 
