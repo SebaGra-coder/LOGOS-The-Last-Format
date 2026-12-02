@@ -28,16 +28,16 @@ Questa pagina riassume lo stato raggiunto da **LOGOS – The Last Format** nella
 
 ## Elementi non implementati
 
-- **Sistema completo di progressione e potenziamento:** previsto dal Game Design Document, ma non realizzato nella demo.
+- **Sistema completo di progressione e potenziamento:** previsto dal design originario, ma non realizzato nella demo. La presentazione descriveva Sorgenti di Codice ottenute dai nemici, Punti di Accesso all'Assioma e potenziamenti alle statistiche Forza, Destrezza e Integrità, insieme a un bilanciamento progressivo della difficoltà. Questi elementi non sono funzionalità disponibili nella build finale.
 - **Rifinitura dell'interfaccia:** la UI è stata realizzata nella fase finale del progetto, dando priorità alla funzionalità degli elementi rispetto alla rifinitura visiva e alla coerenza complessiva.
 
 ## Test e valutazione
 
 - La demo è stata provata da alcuni amici in poche sessioni informali di utilizzo.
-- La versione finale è stata visionata soltanto dal professore in occasione della valutazione universitaria.
+- Durante l'esame, il progetto è stato presentato con una presentazione PowerPoint e l'autore ha giocato personalmente alla demo in tempo reale davanti al professore.
 - Non è stata condotta una campagna strutturata di QA o playtesting.
 
-Per i dettagli consulta [Test e valutazione della demo](TESTING_AND_FEEDBACK.md).
+Per i dettagli consulta [Test e valutazione della demo](TESTING_AND_FEEDBACK.md). La visione progettuale iniziale e le funzionalità previste ma non realizzate sono raccolte in [Concept e obiettivi originari](ORIGINAL_DESIGN.md).
 
 ## Limitazioni note
 
