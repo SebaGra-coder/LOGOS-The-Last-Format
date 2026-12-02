@@ -6,6 +6,12 @@ Questa pagina ricostruisce la visione progettuale descritta nella presentazione 
 
 **Nota importante:** una funzionalità descritta nella presentazione non è automaticamente una funzionalità presente nella demo finale. Per lo stato effettivo dei sistemi fanno fede le pagine [Stato del progetto](PROJECT_STATUS.md), [Gameplay e sistemi](GAMEPLAY.md) e [Architettura dei sistemi di gioco](SYSTEM_ARCHITECTURE.md). Le parti non confermate come implementate sono indicate come intenzioni o obiettivi originari.
 
+## Struttura della presentazione d'esame
+
+Il PowerPoint utilizzato durante l'esame è composto da **15 slide** e include note del relatore. Il percorso espositivo passa dall'ambientazione e dal conflitto narrativo alla presentazione di Aster e dei Bug, quindi affronta direzione artistica, vocabolario sonoro, level design e narrazione diegetica, obiettivi di sistema, meccaniche di precisione, progressione, strategia produttiva, architettura tecnica e mercato di riferimento.
+
+Questa pagina conserva anche le informazioni presenti nelle note del relatore, che approfondiscono alcune meccaniche non descritte estesamente nel testo visibile delle slide.
+
 ## Ambientazione e tema narrativo
 
 La storia è ambientata in **SYNTÁXIS**, un'architettura logica che in passato funzionava come archivio di dati e memorie. La corruzione accumulata — dati obsoleti, memorie frammentate e processi incompiuti — ha portato il sistema a un collasso irreversibile.
@@ -22,7 +28,7 @@ La direzione artistica proposta ruota attorno a uno stile **poly-art** geometric
 
 Un elemento centrale è il **Flusso Cromatico** sulla testa di Aster: ciano, oro e glitch sono pensati come segnali diegetici per comunicare lo stato del protagonista e alcuni feedback di gioco senza dipendere esclusivamente da un HUD invasivo.
 
-La presentazione definisce inoltre un “Vocabolario Sonoro”: azioni e cambiamenti di stato dovrebbero essere riconoscibili attraverso segnali acustici specifici. Viene proposta la sovrapposizione di sorgenti Foley e suoni elettronici, oltre all'abbassamento e all'ovattamento della musica nei momenti in cui Aster subisce danno. La pipeline audio effettivamente realizzata è descritta separatamente in [Pipeline audio e sound design](AUDIO_PIPELINE.md).
+La presentazione definisce inoltre un “Vocabolario Sonoro”: azioni e cambiamenti di stato dovrebbero essere riconoscibili attraverso segnali acustici specifici. Viene proposta la sovrapposizione di sorgenti Foley e suoni elettronici, oltre all'abbassamento e all'ovattamento della musica nei momenti in cui Aster subisce danno, come feedback della rottura del flusso operativo. Questo specifico comportamento è riportato come intenzione di design e non viene assunto come implementato nella build senza una verifica separata. La pipeline audio effettivamente realizzata è descritta in [Pipeline audio e sound design](AUDIO_PIPELINE.md).
 
 ## Narrazione integrata nell'ambiente
 
@@ -42,8 +48,8 @@ Il principio di sopravvivenza proposto è il **Movimento Perpetuo**: la de-alloc
 
 Il combattimento è costruito intorno a due strumenti:
 
-- **Incisione – Stylus:** attacchi concatenati che richiedono tempismo. Le note della presentazione descrivono finestre di recupero tra i colpi e un recupero più lungo al termine della combo.
-- **Vettore di Collisione:** movimento offensivo che sostituisce la schivata tradizionale. Il giocatore attraversa i nemici infliggendo danno, ma non ottiene invulnerabilità durante il tragitto.
+- **Incisione – Stylus:** attacchi concatenati che richiedono tempismo. Le note della presentazione descrivono un input ritmato: una pressione avvia un fendente e le pressioni successive fanno avanzare la sequenza. Tra i colpi è prevista una finestra di recupero vulnerabile; un input fuori tempo interrompe e resetta la combo. Il completamento della sequenza comporta un recupero finale più lungo.
+- **Vettore di Collisione:** movimento offensivo che sostituisce la schivata tradizionale. Il giocatore attraversa i nemici infliggendo danno, ma non ottiene invulnerabilità durante il tragitto. Il pitch descrive il consumo di una riserva energetica associata allo Stylus, ricaricata colpendo i nemici.
 
 La presentazione lega inoltre il combattimento alla progressione: eliminare i Bug dovrebbe fornire risorse da spendere per migliorare Aster.
 
@@ -62,7 +68,7 @@ Le note dettagliano anche gli effetti immaginati dei potenziamenti: la Destrezza
 
 ## Direzione tecnica indicata nel pitch
 
-La presentazione indica Unity 6000+ e C# per il nucleo del gioco, URP per il comparto grafico, Mixamo per il rigging/retargeting e Cinemachine per la regia della telecamera isometrica. Descrive inoltre un approccio modulare e procedurale alla costruzione degli ambienti e agli effetti di glitch e de-allocazione.
+La presentazione indica Unity 6000+ e C# per il nucleo del gioco, URP per il comparto grafico, Mixamo per il rigging/retargeting e Cinemachine per la regia della telecamera isometrica, con angoli indicati di X: 30° e Y: 30° e sistemi di smorzamento. Descrive inoltre un approccio modulare e procedurale alla costruzione degli ambienti e agli effetti di glitch e de-allocazione.
 
 Queste sono le scelte e gli obiettivi riportati nel pitch. La configurazione tecnica effettivamente verificata — comprese versioni dei pacchetti, componenti analizzati e limiti delle informazioni disponibili — è riportata nella [Panoramica tecnica](TECHNICAL_OVERVIEW.md) e nell'[Architettura dei sistemi di gioco](SYSTEM_ARCHITECTURE.md). In particolare, la presentazione da sola non viene usata per attribuire alla build sistemi procedurali, Cinemachine o shader specifici non verificati.
 
