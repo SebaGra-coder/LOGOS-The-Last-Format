@@ -17,7 +17,7 @@ La realizzazione è stata effettuata utilizzando i sistemi e gli effetti partice
 
 Per quanto ricordato dall'autore, l'effetto shader specifico più caratteristico era legato al **Void**, l'ampia area sottostante ai livelli.
 
-Il Void è rappresentato da un grande elemento geometrico posto sotto le piattaforme e utilizzato per ricreare visivamente la nebbia e la profondità del vuoto al di sotto del percorso giocabile. L'effetto è presente come elemento ambientale nei livelli in cui si vede il Void dal punto di vista della camera.
+Il Void è rappresentato da un grande elemento geometrico posto sotto le piattaforme e utilizzato per ricreare visivamente la nebbia e la profondità del vuoto al di sotto del percorso giocabile. Lo script `Void.cs` ne gestisce il posizionamento: all'avvio colloca l'oggetto sulla posizione del target e memorizza la quota verticale; durante `LateUpdate` segue il target soltanto sugli assi X e Z, mantenendo invariata la Y. In questo modo il fondale si sposta orizzontalmente con Aster senza salire o scendere insieme al personaggio.
 
 La documentazione non attribuisce altri shader personalizzati specifici, poiché non sono stati identificati con certezza.
 
