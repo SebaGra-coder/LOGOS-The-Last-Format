@@ -88,7 +88,7 @@ Le seguenti schermate mostrano tre momenti della demo, nell'ordine: distruzione 
 
 ## Piattaforma e controlli
 
-La demo Windows è stata progettata esclusivamente per **tastiera e mouse**; non è previsto il supporto al controller/gamepad. Per i dettagli consulta [Piattaforma e controlli](docs/INPUT_AND_CONTROLS.md).
+La demo Windows è stata progettata esclusivamente per **tastiera e mouse**; non è previsto il supporto al controller/gamepad. La telecamera isometrica utilizza **Cinemachine**. Per i dettagli consulta [Piattaforma e controlli](docs/INPUT_AND_CONTROLS.md) e [Panoramica tecnica](docs/TECHNICAL_OVERVIEW.md).
 
 ## Sistemi implementati
 
@@ -127,7 +127,7 @@ Gli effetti sonori di personaggi e nemici sono stati costruiti combinando regist
 
 ## Tecnologie
 
-Unity 6 · C# · Blender · Mixamo · Adobe Audition · Unity UI · Unity Particle System · Unity Input System · AI Navigation / NavMesh · Coroutine · Object Pooling · Prefab · Tilemap · Shader · Inno Setup.
+Unity 6 · C# · Blender · Mixamo · Cinemachine · Adobe Audition · Unity UI · Unity Particle System · Unity Input System · AI Navigation / NavMesh · Coroutine · Object Pooling · Prefab · Tilemap · Shader · Inno Setup.
 
 ## Test e valutazione
 
