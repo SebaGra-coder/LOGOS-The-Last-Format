@@ -90,6 +90,10 @@ Le seguenti schermate mostrano tre momenti della demo, nell'ordine: distruzione 
 
 La demo Windows è stata progettata esclusivamente per **tastiera e mouse**; non è previsto il supporto al controller/gamepad. Per i dettagli consulta [Piattaforma e controlli](docs/INPUT_AND_CONTROLS.md).
 
+## Piattaforma e controlli
+
+La demo Windows è stata progettata esclusivamente per **tastiera e mouse**; non è previsto il supporto al controller/gamepad. Per i dettagli consulta [Piattaforma e controlli](docs/INPUT_AND_CONTROLS.md).
+
 ## Sistemi implementati
 
 - Movimento del protagonista tramite Unity Input System.
@@ -146,6 +150,7 @@ Il sistema completo di progressione e potenziamento previsto dal Game Design Doc
 - [Pipeline audio e sound design](docs/AUDIO_PIPELINE.md)
 - [Effetti visivi, particellari e shader](docs/VFX_AND_SHADERS.md)
 - [Interfaccia e UI](docs/UI_AND_UX.md)
+- [Piattaforma e controlli](docs/INPUT_AND_CONTROLS.md)
 - [Piattaforma e controlli](docs/INPUT_AND_CONTROLS.md)
 - [Level design e costruzione degli ambienti](docs/LEVEL_DESIGN.md)
 - [Stato del progetto](docs/PROJECT_STATUS.md)
