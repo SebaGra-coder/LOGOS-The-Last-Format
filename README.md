@@ -131,7 +131,7 @@ Unity 6 · C# · Blender · Mixamo · Adobe Audition · Unity UI · Unity Partic
 
 ## Test e valutazione
 
-La demo è stata fatta provare ad alcuni amici in poche sessioni informali di utilizzo. La versione finale è stata visionata soltanto dal professore in occasione della valutazione universitaria. Non è stata condotta una campagna strutturata di QA o playtesting. Per i dettagli consulta [Test e valutazione della demo](docs/TESTING_AND_FEEDBACK.md).
+La demo è stata fatta provare ad alcuni amici in poche sessioni informali di utilizzo. Durante l'esame, il progetto è stato presentato con una presentazione PowerPoint e l'autore ha giocato personalmente alla demo in tempo reale davanti al professore. Non è stata condotta una campagna strutturata di QA o playtesting. Per i dettagli consulta [Test e valutazione della demo](docs/TESTING_AND_FEEDBACK.md).
 
 ## Stato e limitazioni
 
