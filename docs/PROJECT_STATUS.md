@@ -31,6 +31,14 @@ Questa pagina riassume lo stato raggiunto da **LOGOS – The Last Format** nella
 - **Sistema completo di progressione e potenziamento:** previsto dal Game Design Document, ma non realizzato nella demo.
 - **Rifinitura dell'interfaccia:** la UI è stata realizzata nella fase finale del progetto, dando priorità alla funzionalità degli elementi rispetto alla rifinitura visiva e alla coerenza complessiva.
 
+## Test e valutazione
+
+- La demo è stata provata da alcuni amici in poche sessioni informali di utilizzo.
+- La versione finale è stata visionata soltanto dal professore in occasione della valutazione universitaria.
+- Non è stata condotta una campagna strutturata di QA o playtesting.
+
+Per i dettagli consulta [Test e valutazione della demo](TESTING_AND_FEEDBACK.md).
+
 ## Limitazioni note
 
 - La demo presenta alcuni bug non bloccanti.
