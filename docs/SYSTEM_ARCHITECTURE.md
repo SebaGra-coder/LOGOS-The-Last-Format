@@ -86,6 +86,12 @@ Per l'inventario dei file e le responsabilità individuate, consulta [Mappa del 
 
 ## 3. Player: input, movimento e stati
 
+### Telecamera Cinemachine
+
+Le scene della demo contengono un `CinemachineBrain` sulla camera di output e una Virtual Camera composta da `CinemachineCamera` e `CinemachinePositionComposer`. Il tracking target è il Transform radice di Aster; non è assegnato un LookAt target separato. Il Position Composer mantiene il framing con distanza serializzata pari a 20, dead zone 0,05 × 0,05, damping X/Z pari a 0,2 e lookahead di 0,2 s. Le rotazioni cambiano per scena: Livello 1, Livello 3 e Arena Finale usano X 30° / Y 45°, mentre Livello 2 usa X 30° / Y 30°.
+
+Il componente `OstacoliTrasparenti` completa la gestione visiva degli ostacoli: usa BoxCast e SphereCast dalla camera verso Aster e rende `ShadowsOnly` i MeshRenderer che nascondono il protagonista.
+
 ### Input e locomozione
 
 `PlayerMovement` legge le action `Move`, `Attack` e `Aim` da un `InputActionAsset`. Il movimento è relativo alla telecamera: i vettori forward e right della camera vengono proiettati sul piano orizzontale, normalizzati e combinati con l'input.
