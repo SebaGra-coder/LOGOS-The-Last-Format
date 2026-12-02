@@ -70,7 +70,7 @@ Le note dettagliano anche gli effetti immaginati dei potenziamenti: la Destrezza
 
 La presentazione indica Unity 6000+ e C# per il nucleo del gioco, URP per il comparto grafico, Mixamo per il rigging/retargeting e Cinemachine per la regia della telecamera isometrica, con angoli indicati di X: 30° e Y: 30° e sistemi di smorzamento. Descrive inoltre un approccio modulare e procedurale alla costruzione degli ambienti e agli effetti di glitch e de-allocazione.
 
-Queste sono le scelte e gli obiettivi riportati nel pitch. La configurazione tecnica effettivamente verificata — comprese versioni dei pacchetti, componenti analizzati e limiti delle informazioni disponibili — è riportata nella [Panoramica tecnica](TECHNICAL_OVERVIEW.md) e nell'[Architettura dei sistemi di gioco](SYSTEM_ARCHITECTURE.md). In particolare, la presentazione da sola non viene usata per attribuire alla build sistemi procedurali, Cinemachine o shader specifici non verificati.
+L'uso di **Cinemachine** nella telecamera isometrica della build finale è stato confermato dall'autore. Gli angoli X: 30° e Y: 30° e i sistemi di smorzamento sono invece i parametri descritti nella presentazione e non vengono qui assunti come valori runtime verificati. La configurazione tecnica effettivamente verificata — comprese versioni dei pacchetti, componenti analizzati e limiti delle informazioni disponibili — è riportata nella [Panoramica tecnica](TECHNICAL_OVERVIEW.md) e nell'[Architettura dei sistemi di gioco](SYSTEM_ARCHITECTURE.md). La presentazione da sola non viene usata per attribuire alla build sistemi procedurali o shader specifici non verificati.
 
 ## Posizionamento immaginato
 
