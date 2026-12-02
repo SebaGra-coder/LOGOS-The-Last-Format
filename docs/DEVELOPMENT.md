@@ -9,6 +9,7 @@ LOGOS – The Last Format è stato sviluppato individualmente in circa cinque me
 Il lavoro individuale ha incluso:
 - Ideazione e game design.
 - Programmazione dei sistemi di gioco in Unity/C#.
+- Configurazione dell'esperienza per PC Windows con input da tastiera e mouse.
 - Modellazione degli asset 3D.
 - Costruzione manuale dei livelli.
 - Integrazione delle animazioni.
