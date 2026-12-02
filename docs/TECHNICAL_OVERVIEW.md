@@ -67,7 +67,9 @@ La Virtual Camera usa come `TrackingTarget` il Transform radice del prefab Aster
 - damping: **X 0,2, Y 0, Z 0,2**;
 - lookahead attivo: **0,2 s**, smoothing **17,4**, asse Y ignorato.
 
-La rotazione della VCam è **X 30°, Y 45°, Z 0°** in Livello 1, Livello 3 e Arena Finale; nel Livello 2 è **X 30°, Y 30°, Z 0°**. La differenza tra scene è quindi intenzionale nella configurazione serializzata e non va appiattita in un unico valore generale.
+La rotazione della VCam è **X 30°, Y 45°, Z 0°** in Livello 1, Livello 3 e Arena Finale; nel Livello 2 è **X 30°, Y 30°, Z 0°**. La configurazione serializzata varia tra le scene e non va appiattita in un unico valore generale.
+
+Lo script `OstacoliTrasparenti` contribuisce alla leggibilità della scena: combina un BoxCast largo che si arresta prima del protagonista e uno SphereCast più stretto che arriva fino al target. Gli ostacoli intercettati vengono impostati su `ShadowCastingMode.ShadowsOnly`, così il personaggio resta visibile senza eliminare le ombre; quando non sono più sulla traiettoria, i renderer vengono ripristinati.
 
 **Nota sulla riproducibilità:** le scene archiviate contengono componenti del namespace `Unity.Cinemachine`, ma gli attuali `Packages/manifest.json` e `Packages/packages-lock.json` della repository non elencano la dipendenza `com.unity.cinemachine`. La versione esatta del pacchetto non è quindi ricavabile dai file di configurazione pubblicati e deve essere recuperata dal progetto Unity originale prima di una ricostruzione pulita.
 
