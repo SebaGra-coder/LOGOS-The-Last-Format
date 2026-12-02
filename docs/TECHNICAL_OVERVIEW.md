@@ -11,17 +11,31 @@ I file di configurazione del progetto originale, ora sincronizzati nella reposit
 - Cinemachine: **3.1.6**
 - C# come linguaggio di scripting del progetto.
 
-Tra gli altri pacchetti dichiarati direttamente nel manifest sono presenti:
+Il manifest del progetto dichiara **17 pacchetti aggiuntivi** oltre ai moduli Unity integrati:
 
-| Pacchetto | Versione / sorgente |
-|---|---|
-| ProBuilder | 6.0.9 |
-| 2D Tilemap Extras | 6.0.2 |
-| Unity AI Assistant | 2.13.0-pre.2 |
-| Unity AI Inference | 2.6.1 |
-| URP Volumetric Fog | repository Git `CristianQiu/Unity-URP-Volumetric-Light` |
+| Pacchetto | Versione / sorgente | Ambito |
+|---|---|---|
+| URP Volumetric Fog (`com.cqf.urpvolumetricfog`) | Repository Git | Effetto volumetrico per URP |
+| 2D Tilemap Extras | 6.0.2 | Strumenti aggiuntivi per Tilemap |
+| Unity AI Assistant | 2.13.0-pre.2 | Strumenti AI nell'Editor |
+| Unity AI Inference | 2.6.1 | Inference AI |
+| AI Navigation | 2.0.12 | Navigazione e NavMesh |
+| Cinemachine | 3.1.6 | Sistema di telecamera |
+| Collaborate Proxy | 2.12.4 | Integrazione Collaborate |
+| Rider Editor | 3.0.40 | Integrazione IDE Rider |
+| Visual Studio Editor | 2.0.26 | Integrazione Visual Studio |
+| Input System | 1.19.0 | Gestione input |
+| Multiplayer Center | 1.0.1 | Strumenti multiplayer nell'Editor |
+| ProBuilder | 6.0.9 | Modellazione e modifica geometrica in Unity |
+| Universal Render Pipeline | 17.3.0 | Rendering |
+| Test Framework | 1.6.0 | Strumenti di test |
+| Timeline | 1.8.12 | Sequenze e timeline |
+| Unity UI (uGUI) | 2.0.0 | Interfaccia utente |
+| Visual Scripting | 1.9.11 | Visual scripting |
 
-La presenza di un pacchetto nel manifest documenta una dipendenza del progetto, ma non dimostra da sola che tutte le sue funzionalità siano state utilizzate nel gameplay.
+Il manifest contiene inoltre **34 moduli Unity** dichiarati esplicitamente, mentre il lock file registra **69 voci risolte**, includendo pacchetti diretti, dipendenze indirette e moduli integrati.
+
+Questa tabella documenta la configurazione dei pacchetti presente nel progetto originale. La presenza di una dipendenza nel manifest non viene usata, da sola, per attribuire al gameplay una funzionalità specifica: l'effettivo utilizzo delle tecnologie viene descritto nelle sezioni dedicate e quando è confermato dai file o dall'autore.
 
 La configurazione dei pacchetti è consultabile in [Packages/manifest.json](../Packages/manifest.json) e la risoluzione delle versioni in [Packages/packages-lock.json](../Packages/packages-lock.json). La versione esatta dell'editor è riportata in [ProjectSettings/ProjectVersion.txt](../ProjectSettings/ProjectVersion.txt).
 
