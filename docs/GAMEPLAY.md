@@ -30,6 +30,10 @@ Le tre schermate seguenti documentano, nell'ordine, la distruzione del mondo, la
 
 La demo è progettata per essere giocata esclusivamente con tastiera e mouse su PC Windows. Il supporto al controller non rientra tra le funzionalità previste. La mappatura puntuale dei tasti non viene riportata in assenza di una verifica completa. Consulta [Piattaforma e controlli](INPUT_AND_CONTROLS.md).
 
+## Piattaforma e controlli
+
+La demo è progettata per essere giocata esclusivamente con tastiera e mouse su PC Windows. Il supporto al controller non rientra tra le funzionalità previste. La mappatura puntuale dei tasti non viene riportata in assenza di una verifica completa. Consulta [Piattaforma e controlli](INPUT_AND_CONTROLS.md).
+
 ## Aster e combattimento
 
 Aster è il protagonista controllato dal giocatore.
