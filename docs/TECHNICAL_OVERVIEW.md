@@ -56,7 +56,13 @@ Le Animation Events collegano i frame dell'animazione all'attivazione dei compor
 - `RuntimeAI.SparaDallaMano()` durante l'attacco di Runtime Exception;
 - `PlayerMovement.AttivaCollider()` e `PlayerMovement.DisattivaCollider()` per la hitbox dello Stylus durante l'attacco di Aster.
 
-### Effetti visivi e ambienti
+### Interfaccia
+
+L'interfaccia è stata realizzata con Unity UI. Il progetto include script dedicati a finestre tutorial e schede informative dei nemici, tra cui `TutorialTrigger`, `TutorialWindowManager` ed `EnemyCardManager`. L'autore conferma che menu, finestre tutorial, schede informative e altri elementi UI sono stati creati in Unity. La UI è stata completata nella fase finale e presenta una rifinitura visiva limitata.
+
+Per una descrizione del perimetro e dello stato dell'interfaccia consulta [Interfaccia e UI](UI_AND_UX.md).
+
+## Effetti visivi e ambienti
 
 Gli effetti particellari ricordati dall'autore, inclusa la trasformazione Vettore/Aster, sono stati realizzati direttamente in Unity con i sistemi integrati. Il Void è un grande elemento geometrico posto sotto i livelli, utilizzato per ricreare l'effetto visivo della nebbia e della profondità sottostante. Non vengono attribuiti altri shader personalizzati specifici senza conferma.
 
