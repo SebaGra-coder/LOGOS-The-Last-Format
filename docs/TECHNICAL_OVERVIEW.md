@@ -71,7 +71,7 @@ La rotazione della VCam è **X 30°, Y 45°, Z 0°** in Livello 1, Livello 3 e A
 
 Lo script `OstacoliTrasparenti` contribuisce alla leggibilità della scena: combina un BoxCast largo che si arresta prima del protagonista e uno SphereCast più stretto che arriva fino al target. Gli ostacoli intercettati vengono impostati su `ShadowCastingMode.ShadowsOnly`, così il personaggio resta visibile senza eliminare le ombre; quando non sono più sulla traiettoria, i renderer vengono ripristinati.
 
-**Nota sulla riproducibilità:** le scene archiviate contengono componenti del namespace `Unity.Cinemachine`, ma gli attuali `Packages/manifest.json` e `Packages/packages-lock.json` della repository non elencano la dipendenza `com.unity.cinemachine`. La versione esatta del pacchetto non è quindi ricavabile dai file di configurazione pubblicati e deve essere recuperata dal progetto Unity originale prima di una ricostruzione pulita.
+**Dipendenza identificata:** l'autore ha confermato che il progetto originale utilizza `com.unity.cinemachine` versione **3.1.6**. La dipendenza è stata aggiunta a `Packages/manifest.json`. Il `packages-lock.json` pubblicato non contiene ancora la voce Cinemachine: deve essere rigenerato dal Package Manager aprendo il progetto con Unity, così da registrare la risoluzione effettiva del pacchetto e delle dipendenze indirette.
 
 ### Piattaforma e input
 
