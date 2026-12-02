@@ -27,7 +27,7 @@ L'analisi è stata integrata con le conferme dell'autore sui collegamenti di sce
 
 ### Player e combattimento
 
-- `PlayerMovement` usa il nuovo Unity Input System e un `Rigidbody` per il movimento relativo alla telecamera.
+- `PlayerMovement` usa il nuovo Unity Input System e un `Rigidbody` per il movimento relativo alla telecamera. La demo è progettata per tastiera e mouse; non è previsto supporto al gamepad.
 - `PlayerStateManager` gestisce energia, stato glitch, cadute e Game Over. Aster non usa un sistema tradizionale di HP: la sopravvivenza si basa su queste meccaniche.
 - `Stylus` implementa una combo a tre attacchi, input buffer e hitbox che applica danno attraverso `IDamageable`.
 - `Vettore` realizza il dash offensivo e consuma energia; `HitBoxVettore` evita di colpire più volte lo stesso nemico nello stesso dash.
@@ -56,7 +56,13 @@ Le Animation Events collegano i frame dell'animazione all'attivazione dei compor
 - `RuntimeAI.SparaDallaMano()` durante l'attacco di Runtime Exception;
 - `PlayerMovement.AttivaCollider()` e `PlayerMovement.DisattivaCollider()` per la hitbox dello Stylus durante l'attacco di Aster.
 
-### Interfaccia
+### Piattaforma e input
+
+Il target della demo è Windows PC con utilizzo esclusivo di tastiera e mouse. Non è previsto il supporto al controller/gamepad. Il sistema di input è basato su Unity Input System; non viene riportata una mappatura dei singoli tasti perché non è stata ricostruita e verificata in questa documentazione.
+
+Per il perimetro dei dispositivi supportati consulta [Piattaforma e controlli](INPUT_AND_CONTROLS.md).
+
+## Interfaccia
 
 L'interfaccia è stata realizzata con Unity UI. Il progetto include script dedicati a finestre tutorial e schede informative dei nemici, tra cui `TutorialTrigger`, `TutorialWindowManager` ed `EnemyCardManager`. L'autore conferma che menu, finestre tutorial, schede informative e altri elementi UI sono stati creati in Unity. La UI è stata completata nella fase finale e presenta una rifinitura visiva limitata.
 
