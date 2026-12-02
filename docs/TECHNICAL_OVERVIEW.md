@@ -2,15 +2,28 @@
 
 ## Ambiente di sviluppo verificato
 
-I file di configurazione presenti nella repository indicano:
+I file di configurazione del progetto originale, ora sincronizzati nella repository, indicano:
 
 - Unity Editor: **6000.3.16f1**
 - Universal Render Pipeline: **17.3.0**
 - Input System: **1.19.0**
 - AI Navigation: **2.0.12**
+- Cinemachine: **3.1.6**
 - C# come linguaggio di scripting del progetto.
 
-La configurazione dei pacchetti è consultabile in [Packages/manifest.json](../Packages/manifest.json), mentre la versione esatta dell'editor è riportata in [ProjectSettings/ProjectVersion.txt](../ProjectSettings/ProjectVersion.txt).
+Tra gli altri pacchetti dichiarati direttamente nel manifest sono presenti:
+
+| Pacchetto | Versione / sorgente |
+|---|---|
+| ProBuilder | 6.0.9 |
+| 2D Tilemap Extras | 6.0.2 |
+| Unity AI Assistant | 2.13.0-pre.2 |
+| Unity AI Inference | 2.6.1 |
+| URP Volumetric Fog | repository Git `CristianQiu/Unity-URP-Volumetric-Light` |
+
+La presenza di un pacchetto nel manifest documenta una dipendenza del progetto, ma non dimostra da sola che tutte le sue funzionalità siano state utilizzate nel gameplay.
+
+La configurazione dei pacchetti è consultabile in [Packages/manifest.json](../Packages/manifest.json) e la risoluzione delle versioni in [Packages/packages-lock.json](../Packages/packages-lock.json). La versione esatta dell'editor è riportata in [ProjectSettings/ProjectVersion.txt](../ProjectSettings/ProjectVersion.txt).
 
 ## Sorgente analizzato
 
@@ -71,7 +84,7 @@ La rotazione della VCam è **X 30°, Y 45°, Z 0°** in Livello 1, Livello 3 e A
 
 Lo script `OstacoliTrasparenti` contribuisce alla leggibilità della scena: combina un BoxCast largo che si arresta prima del protagonista e uno SphereCast più stretto che arriva fino al target. Gli ostacoli intercettati vengono impostati su `ShadowCastingMode.ShadowsOnly`, così il personaggio resta visibile senza eliminare le ombre; quando non sono più sulla traiettoria, i renderer vengono ripristinati.
 
-**Dipendenza identificata:** l'autore ha confermato che il progetto originale utilizza `com.unity.cinemachine` versione **3.1.6**. La dipendenza è stata aggiunta a `Packages/manifest.json`. Il `packages-lock.json` pubblicato non contiene ancora la voce Cinemachine: deve essere rigenerato dal Package Manager aprendo il progetto con Unity, così da registrare la risoluzione effettiva del pacchetto e delle dipendenze indirette.
+**Dipendenza verificata:** `Packages/manifest.json` dichiara `com.unity.cinemachine` **3.1.6** e il `packages-lock.json` aggiornato registra la stessa versione come dipendenza proveniente dal registry Unity, insieme alle dipendenze richieste. I due file sono stati sincronizzati con quelli forniti dall'autore dal progetto Unity originale.
 
 ### Piattaforma e input
 
