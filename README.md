@@ -153,6 +153,7 @@ Il sistema completo di progressione e potenziamento previsto dal Game Design Doc
 - [Piattaforma e controlli](docs/INPUT_AND_CONTROLS.md)
 - [Level design e costruzione degli ambienti](docs/LEVEL_DESIGN.md)
 - [Stato del progetto](docs/PROJECT_STATUS.md)
+- [Concept e obiettivi originari](docs/ORIGINAL_DESIGN.md)
 - [Test e valutazione della demo](docs/TESTING_AND_FEEDBACK.md)
 - [Crediti e risorse](docs/CREDITS.md)
 - [Ambito della repository](docs/REPOSITORY_SCOPE.md)
