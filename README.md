@@ -13,7 +13,7 @@ Ambientato in **SYNTÁXIS**, un'architettura digitale prossima al collasso, il g
 | Genere | Action 3D isometrico |
 | Engine | Unity 6 — **6000.3.16f1** |
 | Linguaggio | C# |
-| Piattaforma della demo | Windows PC |
+| Piattaforma della demo | Windows PC · tastiera e mouse |
 | Sviluppo | Individuale – MONAD STUDIO |
 | Durata di sviluppo | Circa 5 mesi |
 | Durata media della demo | 15–30 minuti |
@@ -86,6 +86,10 @@ Le seguenti schermate mostrano tre momenti della demo, nell'ordine: distruzione 
   <img src="docs/images/Aster-Combat.png" alt="Aster durante un combattimento" width="850">
 </p>
 
+## Piattaforma e controlli
+
+La demo Windows è stata progettata esclusivamente per **tastiera e mouse**; non è previsto il supporto al controller/gamepad. Per i dettagli consulta [Piattaforma e controlli](docs/INPUT_AND_CONTROLS.md).
+
 ## Sistemi implementati
 
 - Movimento del protagonista tramite Unity Input System.
@@ -142,6 +146,7 @@ Il sistema completo di progressione e potenziamento previsto dal Game Design Doc
 - [Pipeline audio e sound design](docs/AUDIO_PIPELINE.md)
 - [Effetti visivi, particellari e shader](docs/VFX_AND_SHADERS.md)
 - [Interfaccia e UI](docs/UI_AND_UX.md)
+- [Piattaforma e controlli](docs/INPUT_AND_CONTROLS.md)
 - [Level design e costruzione degli ambienti](docs/LEVEL_DESIGN.md)
 - [Stato del progetto](docs/PROJECT_STATUS.md)
 - [Crediti e risorse](docs/CREDITS.md)
