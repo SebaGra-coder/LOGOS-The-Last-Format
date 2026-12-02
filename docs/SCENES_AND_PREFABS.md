@@ -228,7 +228,40 @@ Nel controller `PlayerMovement.controller`, gli stati `Fendente1`, `Fendente2` e
 
 La clip `Stable Sword Outward Slash.anim` contiene gli eventi `AttivaCollider` e `DisattivaCollider`, ma nel pacchetto fornito il suo GUID non risulta referenziato dal controller o dai prefab. Nei meta delle tre clip FBX di attacco non sono presenti gli stessi eventi. Questo punto richiede un controllo nel progetto Unity originale prima di affermare che gli eventi presenti in quella clip siano quelli effettivamente eseguiti durante i tre fendenti.
 
-## 9. Collegamento finale della de-allocazione
+## 9. Configurazione della telecamera Cinemachine
+
+Le quattro scene della demo (`Livello1`, `Livello2`, `Livello3` e `ArenaFinale`) contengono la stessa architettura di camera:
+- `CinemachineBrain` sulla camera di output;
+- GameObject `VCam` con `CinemachineCamera` e `CinemachinePositionComposer`;
+- `TrackingTarget` collegato al Transform radice di Aster;
+- nessun `LookAtTarget` separato assegnato.
+
+I parametri serializzati del Position Composer sono uguali nelle quattro scene:
+
+| Parametro | Valore |
+|---|---:|
+| Camera Distance | 20 |
+| Screen Position | X 0; Y 0,08 |
+| Dead Zone | Attiva; 0,05 × 0,05 |
+| Damping | X 0,2; Y 0; Z 0,2 |
+| Lookahead | Attivo; 0,2 s |
+| Lookahead Smoothing | 17,4 |
+| Ignore Y | Attivo |
+
+La rotazione serializzata della VCam varia in base alla scena:
+
+| Scena | Rotazione X | Rotazione Y | Rotazione Z |
+|---|---:|---:|---:|
+| Livello 1 | 30° | 45° | 0° |
+| Livello 2 | 30° | 30° | 0° |
+| Livello 3 | 30° | 45° | 0° |
+| Arena Finale | 30° | 45° | 0° |
+
+Il componente `CinemachineBrain` della camera di output serializza inoltre un tempo di default blend di **2 secondi**.
+
+**Dipendenza da ripristinare:** i componenti nelle scene sono salvati con l'identificativo `Unity.Cinemachine`, ma gli attuali `Packages/manifest.json` e `Packages/packages-lock.json` della repository non dichiarano `com.unity.cinemachine`. La versione del pacchetto usata nell'ambiente originale non è presente nei file esaminati. Prima di aprire il progetto con un'installazione pulita di Unity, recuperare dal progetto originale la versione Cinemachine e ripristinare la dipendenza nel manifest.
+
+## 10. Collegamento finale della de-allocazione
 
 Lo script `Deallocazione.cs` invoca l'evento `eventoFineMorte` dopo la sequenza visiva. I prefab forniti serializzano questi collegamenti:
 
