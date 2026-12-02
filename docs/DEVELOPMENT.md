@@ -26,6 +26,12 @@ La UI è stata affrontata nella parte finale dello sviluppo; la priorità è sta
 
 La build Windows è stata realizzata con Unity e confezionata tramite Inno Setup.
 
+## Test e valutazione
+
+Durante lo sviluppo, la demo è stata fatta provare ad alcuni amici per un numero limitato di test informali di utilizzo. Non si è trattato di una campagna strutturata di QA o playtesting. La versione finale è stata visionata soltanto dal professore in occasione della valutazione universitaria.
+
+Per maggiori dettagli sui limiti delle prove svolte, consulta [Test e valutazione della demo](TESTING_AND_FEEDBACK.md).
+
 ## Stato attuale
 
 La demo è disponibile in una build eseguibile Windows, mantenuta privatamente. Il progetto non è attualmente in sviluppo attivo per mancanza di tempo da dedicare al suo completamento e alla rifinitura. Sono presenti alcuni bug non bloccanti.
